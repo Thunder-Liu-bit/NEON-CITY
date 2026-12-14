@@ -1,0 +1,200 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NEON CITY · Rule Breaker V0.2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090a15;color:#eeeefa;font:15px/1.65 'Microsoft YaHei',sans-serif;color-scheme:dark}main{width:min(1120px,100%);height:100vh;height:100dvh;margin:auto;display:flex;flex-direction:column;padding:20px;gap:16px}header{height:clamp(115px,20vh,205px);position:relative;overflow:hidden;border-radius:18px;flex:none;border:1px solid #493262;background:#25194b}canvas{width:100%;height:100%;image-rendering:pixelated}header div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding-left:4%;background:linear-gradient(95deg,#0d0c26ee,transparent 66%)}h1{margin:0;font:italic 1000 clamp(34px,6vw,74px)/1 Arial;letter-spacing:-.065em;transform:skew(-5deg);text-shadow:2px 3px #8e38eb,0 0 19px #813afa}h1 span{color:#ff72bc;text-shadow:2px 3px #a51767,0 0 20px #ec3289}header small{font:bold 12px monospace;letter-spacing:4px;color:#e2dafa;margin:12px 0 0 5px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 264px;gap:16px;flex:1;min-height:0}section,aside{background:#121321;border:1px solid #2b2c42;border-radius:17px;overflow:hidden}section{display:flex;flex-direction:column;min-height:0}nav,footer{display:flex;align-items:center;gap:10px;padding:13px 22px;border-bottom:1px solid #28293c}nav b{margin-right:auto}small,time{color:#9b9db9;font-size:12px}nav i{height:8px;width:8px;border-radius:50%;background:#52e9ba;box-shadow:0 0 10px #34f7bd}#log{overflow:auto;flex:1;scrollbar-width:thin;scrollbar-color:#40405c transparent;padding:6px 22px}article{display:flex;align-items:flex-start;gap:13px;margin:19px 0}article>span{background:var(--bg);font-size:21px;width:40px;height:40px;display:grid;place-items:center;flex:none;border-radius:13px}article div{min-width:0;overflow-wrap:anywhere}article b{color:var(--c);font-size:14px}time{margin-left:12px;font-family:monospace}p{margin:4px 0;white-space:pre-wrap;line-height:1.85;color:#dddff1}.win{color:#60eac3}.loss{color:#ff889d}footer{border:0;border-top:1px solid #28293c;display:block;padding:15px 20px 18px}button,input{font:inherit;color:inherit}button{border:1px solid #3d3e5a;background:#222338;border-radius:10px;cursor:pointer;padding:7px 14px;touch-action:manipulation}button:hover{background:#393452;border-color:#997af5}button:active{transform:translateY(1px)}#keys{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}#keys button{font-size:14px;color:#d9d5f7}#keys button:first-child{color:#d9c5ff;background:#362459;border-color:#7147bc}form{display:flex;align-items:center;padding:5px;background:#0c0d19;border:1px solid #363650;border-radius:12px}form:focus-within{border-color:#956afa}input{min-width:0;flex:1;border:none;background:none;outline:none;padding:6px 10px;font-size:16px}form button{background:#8659e8;color:white;font-weight:bold;border:0;padding:8px 18px}aside{padding:22px;overflow:auto}h3{font-size:14px;margin:0 0 10px;color:#c7c9e6}strong{display:block;font:bold 36px/1.4 monospace;color:#ffd387;overflow-wrap:anywhere}aside div{display:flex;justify-content:space-between;color:#a9abc7;font-size:14px;margin:12px 0}aside b{color:white}hr{border:0;border-top:1px solid #2b2c41;margin:20px 0}aside button{width:100%;margin-bottom:9px;font-size:14px}#save{display:block;text-align:center;margin-top:8px}#mini{display:none;color:#ffce87}#warning{color:#ffab99;text-align:center}
+@media(max-width:760px){main{padding:8px;gap:8px;padding-bottom:max(8px,env(safe-area-inset-bottom))}.layout{display:flex}section{width:100%}aside{display:none}#mini{display:inline;font-size:13px}nav{padding:10px 12px;gap:6px;font-size:14px}nav small{display:none}#log{padding:2px 12px}article{gap:9px;margin:14px 0}article>span{width:32px;height:32px;font-size:17px}footer{padding:10px}#keys{gap:5px;margin-bottom:8px}#keys button{padding:7px 9px;font-size:13px}header{height:clamp(80px,15vh,135px)}header small{letter-spacing:2px;font-size:10px}p{font-size:14px}form button{padding:7px 12px}}@media(max-height:530px){header{display:none}main{padding:5px}footer{padding:6px}nav{padding:5px 12px}}
+
+#keys:empty,.wide aside,.noTime time,.console aside button{display:none}.wide .layout{grid-template-columns:minmax(0,1fr)}.wide #mini{display:block}#mini,aside b,strong{overflow-wrap:anywhere;white-space:pre-wrap;max-height:6em;overflow:auto}aside b{max-width:66%}#mini{max-width:52%;max-height:3em}section{min-width:0}.console section{border-color:#4bc4ad}.console #log,.console input{font-family:Consolas,monospace}.console nav{color:#54dbbe}.day.console nav{color:#156e56}
+.day{background:#e5edf9;color:#1d2650;color-scheme:light}.day header{border-color:#98b7e4}.day header div{background:linear-gradient(95deg,#2d5297bc,transparent 66%)}.day section,.day aside{background:#fff;border-color:#ccd9ef}.day nav,.day footer,.day hr{border-color:#dbe4f5}.day p,.day h3,.day aside b{color:#202e4a}.day small,.day time,.day aside div{color:#516080}.day header small{color:white}.day strong,.day #mini{color:#8e5513}.day button,.day #keys button{background:#eef2ff;color:#423e83;border-color:#c7d1ef}.day form{background:#f3f6ff;border-color:#c4cceb}.day form button,.day #keys button:first-child,.day button:hover{background:#604ace;color:#fff}.day #warning{color:#99252a}
+</style><main><header><canvas width="900" height="160" aria-hidden="true"></canvas><div><h1>NEON <span>CITY</span></h1><small>霓虹夜城　 /　 VOL. 02</small></div></header>
+<div class="layout"><section><nav><i></i><b id="place"></b><span id="mini"></span><small>单机模式 · 虚拟货币</small></nav><div id="log" role="log" aria-label="城市消息"></div><small id="warning"></small><footer><div id="keys"></div><form><input aria-label="游戏指令" autocomplete="off" id="cmd" placeholder="输入指令，例如 21点 20"><button>发送 ↗</button></form></footer></section>
+<aside><h3>💳　可用余额</h3><strong id="cash"></strong><div>本局赌注<b id="stake"></b></div><hr><h3>🏆　牌桌战绩</h3><div>总局数<b id="total"></b></div><div>胜 / 平 / 负<b id="record"></b></div><div>Blackjack<b id="bj"></b></div><hr><button data-c="规则">📖　游戏规则</button><button data-c="帮助">⌨️　指令帮助</button><small id="save">本机自动存档</small></aside></div></main>
+<script>
+'use strict';const $=id=>document.getElementById(id);
+// Original pixel skyline
+function skyline(){const day=s.cfg.theme==='day';const c=document.querySelector('canvas'),g=c.getContext('2d');let seed=76;const r=n=>(seed=seed*16807%2147483647)%n,box=(x,y,w,h,color)=>{g.fillStyle=color;g.fillRect(x,y,w,h)};let grad=g.createLinearGradient(0,0,0,155);(day?['#4b9beb','#8cdafa','#fff4d9','#e9edff']:['#191446','#78308e','#fb5893','#ff9958']).forEach((v,i)=>grad.addColorStop(i/3,v));box(0,0,900,160,grad);if(day){for(let q of [55,330,480,780]){box(q,36,80,7,'#ffffffbb');box(q+13,30,48,6,'#ffffffbb')}}else for(let k=0;k<180;k++)box(r(900),r(90),1,1,'#ffe3f9aa');for(let i=-47;i<48;i++){let w=Math.sqrt(47**2-i*i);if(day||i<0||i%6<4)box(625-w,71+i,w*2,1,day?'#fff9bf':i<0?'#ffde93':'#ffad73')}
+for(let j=0;j<3;j++)for(let x=0;x<900;){let w=12+r(29),y=73+r(58)+j*10-(Math.abs(x-625)>87?r(66):0),a=(day?['#a1c4e7','#7896cc','#435b91']:['#622764','#301b52','#100f2c'])[j];box(x,y,w,160,a);box(x+4,y-5,w-10,5,a);if(r(2)){box(x+7,y-19,1,19,a);box(x+7,y-20,2,2,'#ff4f9d')}let neon=['#f255bf','#74dfff','#9654ff','#ff9865'][r(4)];if(j&&r(3))box(x+1,y,2,r(50)+5,neon);for(let xx=x+5;xx<x+w-2;xx+=5)for(let yy=y+4;yy<160;yy+=5)if(r(4)==0)box(xx,yy,3,2,neon+'aa');x+=w+1}for(let i=0;i<3;i++)box(0,152+i*3,900,2,i==1?'#cf3ea5':'#151027')}
+const roles=[['🌃','NEON CITY','#c19aff','#392559'],['🏦','银行','#5ee3bc','#183c39'],['🎩','庄家','#ffd58e','#403026'],['⚙️','系统','#a4b7e7','#27334f'],['💎','玩家','#77ceff','#183651']];
+const random=n=>{let x,limit=2**32-2**32%n;do{x=crypto.getRandomValues(new Uint32Array(1))[0]}while(x>=limit);return x%n};
+function shuffle(){const d=Array.from({length:52},(_,i)=>i);for(let i=51;i;i--){let j=random(i+1);[d[i],d[j]]=[d[j],d[i]]}return d}
+const card=i=>['♠️','♥️','♣️','♦️'][Math.floor(i/13)]+['A',2,3,4,5,6,7,8,9,10,'J','Q','K'][i%13];
+function score(h){let a=0,t=0;for(let i of h){if(i%13===0){a++;t+=11}else t+=Math.min(10,i%13+1)}while(t>21&&a>0){t-=10;a--}return t}
+function result(p,d){if(p===d||p>21&&d>21)return 'draw';return p>21||d<=21&&d>p?'loss':'win'}
+/*
+# NEON CITY V0.2 · 全指令说明书
+
+适用 `NEON-CITY-v0.2.html`。每次提交一行，不加斜杠。所有金额均为游戏数值。
+
+## 玩家频道
+
+|输入|作用|
+|---|---|
+|`21点 20`、`21点20`|下注开局，支持全角数字。默认正整数，最低、最高限制均关闭。|
+|`21点 梭哈`|投入全部正余额，包括小数，仍检查上下限。|
+|`要牌`|玩家抽一张，庄家秘密决策一次。玩家达到或超过 21 后结算。|
+|`加倍`|追加等额赌注并要牌，默认仅首次行动可用；成功后仍可继续。|
+|`停牌`|按当前停牌策略结算。|
+|`帮助`、`规则`|查看普通指令、牌局规则。|
+|`余额`、`战绩`|查询当前钱包、赌注或历史统计，不消耗行动。|
+
+同局共用 52 张。A 先算 11，超点后逐张减 10。同分或双方均超过 21 平局，单方爆牌负，其余比大小。庄家起手 21 不提前亮牌，玩家可以追平；玩家起手 21 直接亮牌。平局退本金，失败返还 0。
+
+## 隐藏控制台
+
+`gm` 随时进入，`exit` 退出。英文关键字忽略大小写；货币文本原样保留。控制台不提供帮助菜单。设置立即生效，不追溯已执行的抽牌、下注或结算。退出清空控制台消息，刷新也退出；设置、手牌和指定牌随本机存档保留。
+
+**校验**：自然数只收 0–9 数字串，含 0，不收 `-1`、`1.0`、`1e3`。有限小数可写整数或小数（如 `-0.125`、`.5`），不收分数、科学记数、千位逗号、NaN 或 Infinity。参数个数、范围、牌局条件不符时拒绝操作。金额按十进制精确计算，不强制两位小数。
+
+### 钱包、补助与赌注
+
+|示例|规则及缺省值|
+|---|---|
+|`money 100`|直接设余额，可负。不会立即触发补助或修改历史最高。|
+|`money add 2.5`、`money remove 20`|增加、减少非负金额。|
+|`minbet 0`、`maxbet 0`|自然数，均默认 0（该方向无限制）。非零时最小值不能超过最大值；实际赌注须为正且资金足够。上限也约束加倍后的总注。|
+|`decimal on`|手输小数下注开关，默认 off。|
+|`subsidy 50`|非负补助金额或目标值，默认 50。|
+|`subsidy on`、`subsidy off`|补助开关，默认 on。|
+|`threshold 10`|非负门槛，结算后余额严格低于它才触发，含负余额。|
+|`subsidymode 1`|1 补至目标（默认，不倒扣）；2 固定增加。每局结算至多一次，只有实发才计数。|
+|`reward 2`|普通胜利返还系数，允许任意正负有限小数及 0。|
+|`blackjack on`|起手 21 额外奖金开关，默认 off，关闭保留系数。|
+|`bjreward 0.5`|额外系数，默认 0，允许负数。仅玩家起手 21 且获胜时叠加。|
+
+开局即扣款。胜返 = 总注 ×（reward + 适用的 bjreward）；净收益 = 返还 − 总注。例：下注 20，reward 为 -1，胜返 -20，净收益 -40。即便赢钱为负，仍计胜。双方 Blackjack 平局不加奖。
+
+### 庄家
+
+`chance 17 33.333` 设置百分数（0 至 100，不写 %）。`chance all 0` 批量调整。档位只能用下表整数或 all。
+
+|档位|11（≤11）|12|13|14|15|16|17|18|19|20|21（≥21）|
+|---|---|---|---|---|---|---|---|---|---|---|---|
+|默认 %|100|90|80|70|60|50|30|15|5|0|0|
+
+`stand 1` 主动停牌时独立决定一次（默认）；`stand 2` 立即结算；`stand 3` 持续决策，直到不抽或无牌可抽。每抽一张重新计分，爆牌也按 21 档。起手 Blackjack 后再抽仍标记起手牌型，按最终分数结算。玩家自动结束时只执行本次同步决策。
+
+### 牌局干预（仅有进行中的牌局时）
+
+|示例|作用|
+|---|---|
+|`peek`|查看庄家手牌和点数。|
+|`deck`|查看剩余牌，左端先抽。指定牌优先于自然顺序。|
+|`next player ♠A`、`next dealer ♥K`|分别预留下一张，可用 ♠ ♥ ♣ ♦ 加 A、2–10、J、Q、K，支持花色 emoji。只能选尚未发出、未被对方预留的牌；同方重设会释放旧牌。不会强迫庄家行动。|
+|`cancel`|退还总注并结束本局，不计战绩、补助。|
+|`bet 100`|修改本局总赌注，补扣或退回差额，仍须正数、满足限额和资金要求。|
+
+`doublelimit off` 允许多次加倍，`doublelimit on` 恢复首次限制；这项设置无需开局。
+
+### 货币与界面
+
+|示例|作用|
+|---|---|
+|`currency 💎金币`、`currency "City Coin "`|默认 `$`。支持 Unicode、空格、emoji，应用不设字数上限。外层英文双引号可保留首尾空格。历史消息保留发出时格式。|
+|`position 1`、`position 2`|1 前缀（默认），2 后缀。|
+|`theme day`、`theme night`|日间或夜间（默认）。|
+|`quick off`、`sidebar off`、`time off`|分别隐藏快捷栏、桌面侧栏、时间。均默认 on，手机侧栏自动收起。|
+
+### 战绩
+
+`stats 字段 值`，如 `stats win 100`。各项独立，可不符合真实历史；总局数始终等于胜、平、负之和。修改后继续累计。
+
+- `win` 胜、`loss` 负、`draw` 平、`bj` 玩家起手 Blackjack 次数、`subsidycount` 实发补助次数：自然数，默认 0。
+- `high` 最高余额（默认 100）、`subsidy` 累计实发补助（默认 0）：非负金额。
+- `profit` 累计牌局净收益（不含补助和手动改款），可负，默认 0。旧版没有记录的项目从零开始。
+
+### 查询、恢复与存档
+
+- `get money`、`get bet`、`get reward` 等：get 加任一设置名。`get chance` / `get chance 17`，`get stats` / `get stats win` 查询整组或单项。
+- `clear`：仅恢复所有规则和界面，保留余额、战绩、聊天及当前牌局。`clear reward` 等恢复单项；`clear subsidy` 同时恢复金额和开关，`clear currency` 同时恢复位置。`clear chance` / `clear chance 17` 恢复整组或单档。
+- `clear stats` / `clear stats win` 重置战绩或单项；`clear money` 余额回到 100。`clear next` 释放双方预留牌。
+- **`clear all` 后紧接 `clear all confirm` 才完整重置 V0.2**，包括余额、战绩、消息、地点、牌局和设置，不可撤销。任何其他非空输入取消待确认。不会删除 V0.1。
+- 同浏览器同来源首次运行若可读 V0.1 则复制一次；此后分别保存。直接打开不同本地文件可能被浏览器隔离。不要同时在多个窗口修改同一存档。隐藏入口不是权限保护。
+
+*/
+// V0.2: exact signed decimal strings, including in snapshots
+const check=(ok,msg='数值非法或参数不正确')=>{if(!ok)throw new Error(msg)};
+function parts(x){let [a,b='']=String(x).split('.');return [BigInt(a+b),b.length]}
+function fmt(n,k){let t=(n<0n?-n:n).toString().padStart(k+1,'0');return (n<0n?'-':'')+(k?(t.slice(0,-k)+'.'+t.slice(-k)).replace(/0+$/,'').replace(/\.$/,''):t)}
+function calc(x,y,op){let [a,i]=parts(x),[b,j]=parts(y),k=Math.max(i,j);if(op==='*')return fmt(a*b,i+j);a*=10n**BigInt(k-i);b*=10n**BigInt(k-j);return op==='?'?(a===b?0:a>b?1:-1):fmt(op==='+'?a+b:a-b,k)}
+const add=(a,b)=>calc(a,b,'+'),sub=(a,b)=>calc(a,b,'-'),mul=(a,b)=>calc(a,b,'*'),cmp=(a,b)=>calc(a,b,'?');
+function num(v,type='signed'){check((type==='nat'?/^\d+$/:/^[+-]?(?:\d+|\d*\.\d+)$/).test(v));let x=fmt(...parts(v));check(type==='signed'||cmp(x,0)>=0);return x}
+const defaults=()=>({minbet:'0',maxbet:'0',threshold:'10',subsidy:'50',aidEnabled:'on',subsidymode:'1',reward:'2',blackjack:'off',bjreward:'0',stand:'1',decimal:'off',doublelimit:'on',chance:['100','90','80','70','60','50','30','15','5','0','0'],currency:'$',position:'1',theme:'night',quick:'on',sidebar:'on',time:'on'});
+const baseStats=()=>({win:'0',loss:'0',draw:'0',bj:'0',high:'100',subsidy:'0',subsidycount:'0',profit:'0'});
+const fresh=()=>({cash:'100',cfg:defaults(),stats:baseStats(),city:true,game:null,log:[]});
+let s=fresh(),gm=false,consoleLog=[],pending=false;
+const key='neoncity.v2',bet=()=>s.game?.bet||'0',total=()=>add(add(s.stats.win,s.stats.loss),s.stats.draw);
+function money(n){let {currency:c,position:p}=s.cfg;let [a,b]=String(n).replace(/^-/,'').split('.');let v=a.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(b?'.'+b:'');return (cmp(n,0)<0?'-':'')+(p==='1'?c+v:v+c)}
+function logTo(list,w,text){list.push([w,text,new Date().toTimeString().slice(0,5)]);if(list.length>100)list.shift()}
+const say=(w,t)=>logTo(s.log,w,t),reply=t=>logTo(consoleLog,3,t);
+function welcome(){say(0,'🌃 出租车停在霓虹大道。你摸了摸口袋，旅程从这里开始。\n✨ 欢迎来到 NEON CITY。');say(1,'💵 初始资金：'+money(s.cash));say(3,'🎰 输入「21点 20」前往赌场，输入「规则」查看玩法。')}
+const hand=h=>h.map(card).join(' ')+'（'+score(h)+'点）';
+function validBet(v,available){const c=s.cfg;check(cmp(v,0)>0,'赌注必须大于零');check(cmp(v,c.minbet)>=0,'最低赌注 '+money(c.minbet));check(c.maxbet==='0'||cmp(v,c.maxbet)<=0,'最高赌注 '+money(c.maxbet));check(cmp(v,available)<=0,'资金不足，请及时补充资金')}
+function changeBet(g,b){let delta=sub(b,g.bet);validBet(b,add(s.cash,g.bet));s.cash=sub(s.cash,delta);g.bet=b}
+function draw(g,who){let other=who==='player'?'dealer':'player',target=g.next[who];let idx=target==null?g.deck.length-1:g.deck.indexOf(target);if(g.deck[idx]===g.next[other])idx--;if(idx<0)return false;delete g.next[who];(who==='player'?g.p:g.d).push(g.deck.splice(idx,1)[0]);return true}
+function roll(percent){if(percent==='0'||percent==='100')return percent==='100';let [n,k]=parts(percent);let digits=n.toString().padStart(2+k,'0');for(let x of digits){let r=random(10);if(r!==+x)return r<+x}return false}
+function dealer(g){return roll(s.cfg.chance[Math.max(11,Math.min(21,score(g.d)))-11])&&draw(g,'dealer')}
+function natural(h){return score(h.slice(0,2))===21}
+function settle(g){let c=s.cfg,t=s.stats,p=score(g.p),d=score(g.d),out=result(p,d),bj=natural(g.p);
+let factor=out==='draw'?'1':out==='loss'?'0':add(c.reward,bj&&c.blackjack==='on'?c.bjreward:0);
+let paid=mul(g.bet,factor),net=sub(paid,g.bet);s.cash=add(s.cash,paid);s.game=null;t[out]=add(t[out],1);if(bj)t.bj=add(t.bj,1);t.profit=add(t.profit,net);
+let lines=['🎴 你的手牌：'+hand(g.p),'🎩 庄家手牌：'+hand(g.d)];if(bj)lines.push('✨ 玩家起手 BLACKJACK！');if(natural(g.d))lines.push('✨ 庄家起手 BLACKJACK！');if(p>21||d>21)lines.push('💥 '+(p>21&&d>21?'双方':p>21?'玩家':'庄家')+'爆牌');
+lines.push({win:'🏆 你赢了！',draw:'⚖️ 平局',loss:'🥀 庄家获胜'}[out],`💰 结算 ${money(paid)} · 净收益 ${cmp(net,0)>0?'+':''}${money(net)}`,'💵 余额：'+money(s.cash));say(2,lines.join('\n'));
+if(c.aidEnabled==='on'&&cmp(s.cash,c.threshold)<0){let a=c.subsidymode==='1'?sub(c.subsidy,s.cash):c.subsidy;if(cmp(a,0)>0){s.cash=add(s.cash,a);t.subsidy=add(t.subsidy,a);t.subsidycount=add(t.subsidycount,1);say(1,`📨 你收到了城市补助 +${money(a)} · 余额 ${money(s.cash)}`)}}if(cmp(s.cash,t.high)>0)t.high=s.cash}
+const doubleOK=g=>g.p.length===2||s.cfg.doublelimit==='off';
+function showHand(g){say(2,`🎴 你的手牌：${hand(g.p)}\n🎩 庄家明牌：${card(g.up)}\n📌 请发送「要牌」「停牌」${doubleOK(g)?'「加倍」':''}`)}
+function play(t){const c=s.cfg,g=s.game,r=s.stats;
+if(t==='余额')return say(1,`💵 可用 ${money(s.cash)} · 当前赌注 ${money(bet())}`);
+if(t==='战绩')return say(3,`🏆 共 ${total()} 局 · ${r.win} 胜 ${r.draw} 平 ${r.loss} 负\n🃏 Blackjack ${r.bj} 次 · 净收益 ${money(r.profit)}\n💰 最高余额 ${money(r.high)} · 累计补助 ${money(r.subsidy)}（${r.subsidycount} 次）`);
+if(t==='帮助')return say(3,'⌨️ 21点 20 / 21点 梭哈\n🎲 要牌 / 停牌 / 加倍\n📖 余额 / 战绩 / 规则 / 帮助');
+if(t==='规则')return say(3,`📖 共用 52 张，J/Q/K 算 10，A 算 11 或 1。\n🪙 手输正${c.decimal==='on'?'数':'整数'}，下限 ${c.minbet==='0'?'不限':money(c.minbet)}，上限 ${c.maxbet==='0'?'不限':money(c.maxbet)}。梭哈投入全部余额。\n🃏 ${c.doublelimit==='on'?'首次行动':'行动时'}可加倍并抽牌。每次抽牌后庄家秘密决策。主动停牌后${['','庄家决策一次','立即结算','庄家持续决策至停牌'][c.stand]}。\n🎩 玩家满 21 亮牌，庄家起手 21 仍隐藏。同点或双方爆牌平局，单方爆牌负。\n💵 胜返总注 × ${c.reward}${c.blackjack==='on'?'，起手 Blackjack 胜利另加总注 × '+c.bjreward:''}，平退本金，负不返。${c.aidEnabled==='on'?'结算后不足 '+money(c.threshold)+(c.subsidymode==='1'?' 补至 ':' 补助 ')+money(c.subsidy):''}`);
+if(t.startsWith('21点')){check(!g,'本局尚未结束');let v=t.slice(3).trim();if(v==='梭哈')check(cmp(s.cash,0)>0,'资金不足，请及时补充资金');let b=v==='梭哈'?s.cash:num(v,c.decimal==='on'?'positive':'nat');validBet(b,s.cash);
+let deck=shuffle(),p=[deck.pop(),deck.pop()],d=[deck.pop(),deck.pop()];if(s.city){say(0,'🚕 你走进霓虹赌场，庄家把牌推到你面前。');s.city=false}s.cash=sub(s.cash,b);s.game={deck,p,d,up:d[random(2)],bet:b,next:{}};say(2,'🎲 21点开始！已投入 -'+money(b));return natural(p)?settle(s.game):showHand(s.game)}
+check(['加倍','要牌','停牌'].includes(t),'未识别指令，请输入「帮助」');check(g,'请先开始牌局');
+if(t==='停牌'){if(c.stand==='1')dealer(g);if(c.stand==='3')while(g.deck.length&&dealer(g)){}return settle(g)}
+if(t==='加倍'){check(doubleOK(g),'本次不能加倍，请要牌或停牌');changeBet(g,mul(g.bet,2));say(2,'🔥 加倍成功 · 总注 '+money(g.bet))}
+if(!draw(g,'player'))return settle(g);say(2,'🃏 你抽到了 '+card(g.p.at(-1)));dealer(g);return score(g.p)>=21?settle(g):showHand(g)}
+
+// GM parser. Never write console messages into the player snapshot.
+const switches=['quick','sidebar','time','decimal','blackjack','doublelimit'];
+const choice={stand:['1','2','3'],position:['1','2'],subsidymode:['1','2'],theme:['day','night']};
+const slot=x=>{check(/^(1[1-9]|20|21)$/.test(x));return +x-11};
+function admin(raw){const tokens=raw.trim().toLowerCase().split(/\s+/),[k,a,b]=tokens,n=tokens.length,c=s.cfg,t=s.stats,g=s.game,def=defaults(),stats=baseStats(),confirmed=pending;pending=false;
+if(k==='exit'&&n===1){gm=false;consoleLog=[];return}
+if(k==='clear'&&a==='all'){if(n===2){pending=true;return '⚠️ 将不可逆重置本版全部进度。请二次确认。'}check(n===3&&b==='confirm'&&confirmed,'未确认，不执行重置');s=fresh();welcome();return '全部进度已重置'}
+if(k==='clear'&&n===1){s.cfg=def;return '规则和界面已恢复，进度保留'}
+if(k==='get'||k==='clear'){
+let reset=k==='clear';check(n===2||n===3&&['stats','chance'].includes(a));
+if(a==='stats'){if(b){check(Object.hasOwn(stats,b));if(reset)t[b]=stats[b];return b+' = '+t[b]}if(reset)s.stats=stats;return Object.entries(s.stats).map(([x,y])=>x+' = '+y).join('\n')}
+if(a==='chance'){if(b){let i=slot(b);if(reset)c.chance[i]=def.chance[i];return b+' = '+c.chance[i]+'%'}if(reset)c.chance=def.chance;return c.chance.map((v,i)=>(i+11)+': '+v+'%').join(' · ')}
+if(a==='money'){if(reset)s.cash='100';return 'money = '+s.cash}
+if(a==='bet'&&!reset)return 'bet = '+bet();if(a==='next'&&reset){check(g,'无牌局');g.next={};return '已释放预留牌'}
+check(Object.hasOwn(def,a));if(reset){c[a]=def[a];if(a==='currency')c.position='1';if(a==='subsidy')c.aidEnabled='on'}return a+' = '+c[a]+(a==='subsidy'?' '+c.aidEnabled:'')}
+if(k==='money'){let v;if(n===2)v=num(a);else{check(n===3&&['add','remove'].includes(a));v=(a==='add'?add:sub)(s.cash,num(b,'positive'))}s.cash=v;return 'money = '+v}
+if(k==='stats'){check(n===3&&Object.hasOwn(stats,a));t[a]=num(b,a==='profit'?'signed':['high','subsidy'].includes(a)?'positive':'nat');return a+' = '+t[a]}
+if(k==='chance'){check(n===3);let v=num(b,'positive');check(cmp(v,100)<=0,'概率必须在 0 到 100 之间');if(a==='all')c.chance.fill(v);else c.chance[slot(a)]=v;return a+' = '+v+'%'}
+if(k==='currency'){let text=raw.trim().replace(/^currency\s+/i,'');check(n>1);if(text.length>=2&&text.startsWith('"')&&text.endsWith('"'))text=text.slice(1,-1);c.currency=text;return 'currency = '+text}
+if(['peek','deck','cancel','bet','next'].includes(k)){
+check(g,'无进行中的牌局');check(n===(k==='next'?3:k==='bet'?2:1));
+if(k==='peek')return hand(g.d);if(k==='deck')return g.deck.slice().reverse().map(card).join(' ')+'\n'+Object.entries(g.next).map(([x,y])=>x+': '+card(y)).join(' ');
+if(k==='cancel'){s.cash=add(s.cash,g.bet);s.game=null;return '已退回 '+money(g.bet)}
+if(k==='bet'){changeBet(g,num(a,'positive'));return 'bet = '+g.bet}
+check(a==='dealer'||a==='player');const id=g.deck.find(i=>card(i).replace(/\ufe0f/g,'')===b.toUpperCase().replace(/[\ufe0e\ufe0f]/g,''));check(id!==undefined&&id!==g.next[a==='player'?'dealer':'player'],'牌面无效、已发出或已预留');g.next[a]=id;return a+' → '+card(id)}
+check(n===2);let value=a;
+if(k==='subsidy'&&['on','off'].includes(a)){c.aidEnabled=a;return 'subsidy '+a}
+if(switches.includes(k))check(a==='on'||a==='off');else if(Object.hasOwn(choice,k))check(choice[k].includes(a));
+else if(['minbet','maxbet'].includes(k)){value=num(a,'nat');const l=k==='minbet'?value:c.minbet,h=k==='maxbet'?value:c.maxbet;check(h==='0'||cmp(l,h)<=0,'最低赌注不能高于最高赌注')}
+else if(['reward','bjreward','threshold','subsidy'].includes(k))value=num(a,k.endsWith('reward')?'signed':'positive');else check(false,'未知指令');
+c[k]=value;return k+' = '+value}
+function command(raw){let text=raw.trim();if(!text)return;if(!gm&&/^gm$/i.test(text)){gm=true;pending=false;consoleLog=[];reply('🔓 GM CONSOLE · ONLINE');return}
+if(gm){logTo(consoleLog,4,text);try{let v=admin(raw);if(gm)reply('🛠️ '+v)}catch(e){reply('⚠️ '+e.message)}return}
+say(4,text);try{play(text.normalize('NFKC'))}catch(e){say(3,'⚠️ '+e.message)}}
+function migrate(old){let v=fresh();if(!old)return v;for(const x of ['win','loss','draw','high','bj'])v.stats[x]=num(String(old[x]),'nat');v.stats.subsidy=num(String(old.aid),'nat');v.cash=num(String(old.cash));v.city=old.city;v.log=old.log;if(old.game)v.game={...old.game,bet:String(old.game.bet),next:{}};return v}
+function save(){try{localStorage.setItem(key,JSON.stringify(s));$('warning').textContent='';$('save').textContent='本机自动存档'}catch{$('warning').textContent='⚠️ 无法保存本次变更，关闭前请检查存储空间';$('save').textContent='未保存'}}
+function boot(){try{s=JSON.parse(localStorage.getItem(key))||migrate(JSON.parse(localStorage.getItem('neoncity.v1')))}catch{ $('warning').textContent='⚠️ 无法读取原存档';render();return}if(!s.log.length)welcome();else if(s.game){say(3,'📂 已恢复未结束的牌局');showHand(s.game)}save();render()}
+function render(){let g=s.game,c=s.cfg,t=s.stats;document.body.className=[c.theme,gm?'console':'',c.time==='off'?'noTime':'',c.sidebar==='off'?'wide':''].join(' ');skyline();
+$('cash').textContent=money(s.cash);$('stake').textContent=money(bet());$('mini').textContent=money(s.cash)+(g?' · 注 '+money(bet()):'');$('total').textContent=total();$('record').textContent=[t.win,t.draw,t.loss].join(' / ');$('bj').textContent=t.bj;$('place').textContent=gm?'GM CONSOLE':s.city?'霓虹大道':'霓虹赌场 · 21点';$('cmd').placeholder=gm?'> _':g?'输入要牌或停牌…':'输入指令，例如 21点 20';
+const log=$('log');log.replaceChildren();for(const [w,text,tm] of gm?consoleLog:s.log){let el=document.createElement('article'),[icon,name,color,bg]=roles[w];el.style.setProperty('--bg',bg);el.style.setProperty('--c',c.theme==='day'?['#69329b','#116145','#875416','#415078','#165db2'][w]:color);el.innerHTML='<span></span><div><b></b><time></time><p></p></div>';el.firstChild.textContent=icon;el.querySelector('b').textContent=gm?(w===4?'INPUT':'CONSOLE'):name;el.querySelector('time').textContent=tm;el.querySelector('p').textContent=text;log.append(el)}
+let list=g?['要牌','停牌',...(doubleOK(g)?['加倍']:[]),'规则','战绩']:['21点 10','21点 20','21点 梭哈','战绩','帮助'];let keys=$('keys');keys.replaceChildren();if(!gm&&c.quick==='on')for(let x of list){let btn=document.createElement('button');btn.textContent=btn.dataset.c=x;keys.append(btn)}log.scrollTop=log.scrollHeight}
+let last='',at=-Infinity;function send(v){if(!v.trim()||!gm&&v===last&&performance.now()-at<350)return;last=v;at=performance.now();command(v);$('cmd').value='';save();render()}
+document.addEventListener('click',e=>{if(!gm&&e.target.dataset.c)send(e.target.dataset.c)});document.querySelector('form').onsubmit=e=>{e.preventDefault();send($('cmd').value)};window.addEventListener('storage',e=>{if(e.key===key&&e.newValue){pending=false;s=JSON.parse(e.newValue);render()}});boot();
+
+</script></html>
