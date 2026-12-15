@@ -1,4 +1,5 @@
 .workbuddy/
+*.neoncity
 .env
 .env.*
 node_modules/

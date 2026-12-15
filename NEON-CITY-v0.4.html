@@ -1,0 +1,336 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NEON CITY · Identity V0.4</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090a15;color:#eeeefa;font:15px/1.65 'Microsoft YaHei',sans-serif;color-scheme:dark}main{width:min(1120px,100%);height:100vh;height:100dvh;margin:auto;display:flex;flex-direction:column;padding:20px;gap:16px}header{height:clamp(115px,20vh,205px);position:relative;overflow:hidden;border-radius:18px;flex:none;border:1px solid #493262;background:#25194b}canvas{width:100%;height:100%;image-rendering:pixelated}header div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding-left:4%;background:linear-gradient(95deg,#0d0c26ee,transparent 66%)}h1{margin:0;font:italic 1000 clamp(34px,6vw,74px)/1 Arial;letter-spacing:-.065em;transform:skew(-5deg);text-shadow:2px 3px #8e38eb,0 0 19px #813afa}h1 span{color:#ff72bc;text-shadow:2px 3px #a51767,0 0 20px #ec3289}header small{font:bold 12px monospace;letter-spacing:4px;color:#e2dafa;margin:12px 0 0 5px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 264px;gap:16px;flex:1;min-height:0}section,aside{background:#121321;border:1px solid #2b2c42;border-radius:17px;overflow:hidden}section{display:flex;flex-direction:column;min-height:0}nav,footer{display:flex;align-items:center;gap:10px;padding:13px 22px;border-bottom:1px solid #28293c}nav b{margin-right:auto}small,time{color:#9b9db9;font-size:12px}nav i{height:8px;width:8px;border-radius:50%;background:#52e9ba;box-shadow:0 0 10px #34f7bd}#log{overflow:auto;flex:1;scrollbar-width:thin;scrollbar-color:#40405c transparent;padding:6px 22px}article{display:flex;align-items:flex-start;gap:13px;margin:19px 0}article>span{background:var(--bg);font-size:21px;width:40px;height:40px;display:grid;place-items:center;flex:none;border-radius:13px}article div{min-width:0;overflow-wrap:anywhere}article b{color:var(--c);font-size:14px}time{margin-left:12px;font-family:monospace}p{margin:4px 0;white-space:pre-wrap;line-height:1.85;color:#dddff1}.win{color:#60eac3}.loss{color:#ff889d}footer{border:0;border-top:1px solid #28293c;display:block;padding:15px 20px 18px}button,input{font:inherit;color:inherit}button{border:1px solid #3d3e5a;background:#222338;border-radius:10px;cursor:pointer;padding:7px 14px;touch-action:manipulation}button:hover{background:#393452;border-color:#997af5}button:active{transform:translateY(1px)}#keys{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}#keys button{font-size:14px;color:#d9d5f7}#keys button:first-child{color:#d9c5ff;background:#362459;border-color:#7147bc}form{display:flex;align-items:center;padding:5px;background:#0c0d19;border:1px solid #363650;border-radius:12px}form:focus-within{border-color:#956afa}input{min-width:0;flex:1;border:none;background:none;outline:none;padding:6px 10px;font-size:16px}form button{background:#8659e8;color:white;font-weight:bold;border:0;padding:8px 18px}aside{padding:22px;overflow:auto}h3{font-size:14px;margin:0 0 10px;color:#c7c9e6}strong{display:block;font:bold 36px/1.4 monospace;color:#ffd387;overflow-wrap:anywhere}aside div{display:flex;justify-content:space-between;color:#a9abc7;font-size:14px;margin:12px 0}aside b{color:white}hr{border:0;border-top:1px solid #2b2c41;margin:20px 0}aside button{width:100%;margin-bottom:9px;font-size:14px}#save{display:block;text-align:center;margin-top:8px}#mini{display:none;color:#ffce87}#warning{color:#ffab99;text-align:center}
+@media(max-width:760px){main{padding:8px;gap:8px;padding-bottom:max(8px,env(safe-area-inset-bottom))}.layout{display:flex}section{width:100%}aside{display:none}#mini{display:inline;font-size:13px}nav{padding:10px 12px;gap:6px;font-size:14px}nav small{display:none}#log{padding:2px 12px}article{gap:9px;margin:14px 0}article>span{width:32px;height:32px;font-size:17px}footer{padding:10px}#keys{gap:5px;margin-bottom:8px}#keys button{padding:7px 9px;font-size:13px}header{height:clamp(80px,15vh,135px)}header small{letter-spacing:2px;font-size:10px}p{font-size:14px}form button{padding:7px 12px}}@media(max-height:530px){header{display:none}main{padding:5px}footer{padding:6px}nav{padding:5px 12px}}
+
+#keys:empty,.wide aside,.noTime time,.console aside button{display:none}.wide .layout{grid-template-columns:minmax(0,1fr)}.wide #mini{display:block}#mini,aside b,strong{overflow-wrap:anywhere;white-space:pre-wrap;max-height:6em;overflow:auto}aside b{max-width:66%}#mini{max-width:52%;max-height:3em}section{min-width:0}.console section{border-color:#4bc4ad}.console #log,.console input{font-family:Consolas,monospace}.console nav{color:#54dbbe}.day.console nav{color:#156e56}
+.day{background:#e5edf9;color:#1d2650;color-scheme:light}.day header{border-color:#98b7e4}.day header div{background:linear-gradient(95deg,#2d5297bc,transparent 66%)}.day section,.day aside{background:#fff;border-color:#ccd9ef}.day nav,.day footer,.day hr{border-color:#dbe4f5}.day p,.day h3,.day aside b{color:#202e4a}.day small,.day time,.day aside div{color:#516080}.day header small{color:white}.day strong,.day #mini{color:#8e5513}.day button,.day #keys button{background:#eef2ff;color:#423e83;border-color:#c7d1ef}.day form{background:#f3f6ff;border-color:#c4cceb}.day form button,.day #keys button:first-child,.day button:hover{background:#604ace;color:#fff}.day #warning{color:#99252a}
+header{height:clamp(85px,16vh,158px)}main{gap:10px}#idbar{display:flex;align-items:center;gap:16px;padding:8px 16px;background:linear-gradient(100deg,#241c42,#17192b);border-radius:12px;font-size:14px}#who,#xp{white-space:nowrap;overflow:auto;max-width:36%}#xp{color:#bca5ff;font-family:monospace}#idbar progress{flex:1;min-width:30px;height:9px;accent-color:#ab79ff}#run{font-size:13px}.day #idbar{background:white}.day #xp{color:#5436ac}#keys{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}#keys button{flex-shrink:0;padding:7px 10px}aside{padding:16px}aside hr{margin:12px 0}@media(max-width:760px){#idbar{display:grid;grid-template-columns:1fr auto;gap:1px 8px;padding:5px 10px}#who,#xp{max-width:100%;font-size:12px}#xp{grid-row:2;grid-column:2}#bar{grid-row:2;width:100%}#run{text-align:right}header{height:85px}main{gap:6px}}@media(max-height:480px){header{display:none}}
+#flag[hidden]{display:none}#flag{flex:none;font:bold 14px monospace;letter-spacing:1px;color:white;background:#be2045;border:1px solid #ff91ab;padding:3px 8px;border-radius:6px}#idbar{position:relative}#who{min-width:0}#warning{max-height:70px;overflow:auto}#keys{scrollbar-width:thin}@media(max-width:760px){#flag{position:absolute;left:6px;top:5px}#flag:not([hidden])+#who{padding-left:40px}#idbar{grid-template-columns:minmax(0,1fr) minmax(0,auto)}}
+</style><main><header><canvas width="900" height="160" aria-hidden="true"></canvas><div><h1>NEON <span>CITY</span></h1><small>霓虹夜城　 /　 VOL. 04</small></div></header>
+<input type="file" id="picker" accept=".neoncity" hidden><div id="idbar"><strong id="flag" hidden>GM</strong><b id="who"></b><progress id="bar" max="100" aria-label="等级进度"></progress><span id="xp"></span><span id="run"></span></div><div class="layout"><section><nav><i></i><b id="place"></b><span id="mini"></span><small>单机模式 · 虚拟货币</small></nav><div id="log" role="log" aria-label="城市消息"></div><small id="warning"></small><footer><div id="keys"></div><form><input aria-label="游戏指令" autocomplete="off" id="cmd" placeholder="输入指令，例如 21点 20"><button>发送 ↗</button></form></footer></section>
+<aside><h3>💳　可用余额</h3><strong id="cash"></strong><div>本局赌注<b id="stake"></b></div><hr><h3>🏆　牌桌战绩</h3><div>总局数<b id="total"></b></div><div>胜 / 平 / 负<b id="record"></b></div><div>Blackjack<b id="bj"></b></div><hr><button data-c="规则">📖　游戏规则</button><button data-c="帮助">⌨️　指令帮助</button><small id="save">本机自动存档</small></aside></div></main>
+<script>
+'use strict';const $=id=>document.getElementById(id);
+// Original pixel skyline
+function skyline(){const day=s.cfg.theme==='day';const c=document.querySelector('canvas'),g=c.getContext('2d');let seed=76;const r=n=>(seed=seed*16807%2147483647)%n,box=(x,y,w,h,color)=>{g.fillStyle=color;g.fillRect(x,y,w,h)};let grad=g.createLinearGradient(0,0,0,155);(day?['#4b9beb','#8cdafa','#fff4d9','#e9edff']:['#191446','#78308e','#fb5893','#ff9958']).forEach((v,i)=>grad.addColorStop(i/3,v));box(0,0,900,160,grad);if(day){for(let q of [55,330,480,780]){box(q,36,80,7,'#ffffffbb');box(q+13,30,48,6,'#ffffffbb')}}else for(let k=0;k<180;k++)box(r(900),r(90),1,1,'#ffe3f9aa');for(let i=-47;i<48;i++){let w=Math.sqrt(47**2-i*i);if(day||i<0||i%6<4)box(625-w,71+i,w*2,1,day?'#fff9bf':i<0?'#ffde93':'#ffad73')}
+for(let j=0;j<3;j++)for(let x=0;x<900;){let w=12+r(29),y=73+r(58)+j*10-(Math.abs(x-625)>87?r(66):0),a=(day?['#a1c4e7','#7896cc','#435b91']:['#622764','#301b52','#100f2c'])[j];box(x,y,w,160,a);box(x+4,y-5,w-10,5,a);if(r(2)){box(x+7,y-19,1,19,a);box(x+7,y-20,2,2,'#ff4f9d')}let neon=['#f255bf','#74dfff','#9654ff','#ff9865'][r(4)];if(j&&r(3))box(x+1,y,2,r(50)+5,neon);for(let xx=x+5;xx<x+w-2;xx+=5)for(let yy=y+4;yy<160;yy+=5)if(r(4)==0)box(xx,yy,3,2,neon+'aa');x+=w+1}for(let i=0;i<3;i++)box(0,152+i*3,900,2,i==1?'#cf3ea5':'#151027')}
+const roles=[['🌃','NEON CITY','#c19aff','#392559'],['🏦','银行','#5ee3bc','#183c39'],['🎩','庄家','#ffd58e','#403026'],['⚙️','系统','#a4b7e7','#27334f'],['💎','玩家','#77ceff','#183651']];
+const random=n=>{let x,limit=2**32-2**32%n;do{x=crypto.getRandomValues(new Uint32Array(1))[0]}while(x>=limit);return x%n};
+function shuffle(){const d=Array.from({length:52},(_,i)=>i);for(let i=51;i;i--){let j=random(i+1);[d[i],d[j]]=[d[j],d[i]]}return d}
+const card=i=>['♠️','♥️','♣️','♦️'][Math.floor(i/13)]+['A',2,3,4,5,6,7,8,9,10,'J','Q','K'][i%13];
+function score(h){let a=0,t=0;for(let i of h){if(i%13===0){a++;t+=11}else t+=Math.min(10,i%13+1)}while(t>21&&a>0){t-=10;a--}return t}
+function result(p,d){if(p===d||p>21&&d>21)return 'draw';return p>21||d<=21&&d>p?'loss':'win'}
+/*
+# NEON CITY V0.4 · 全指令说明书
+
+适用 `NEON-CITY-v0.4.html`。每次提交一行，不加斜杠。所有金额均为游戏数值。
+
+## 玩家频道
+
+|输入|作用|
+|---|---|
+|`21点 20`、`21点20`|下注开局，支持全角数字。默认正整数，最低、最高限制均关闭。|
+|`21点 梭哈`|投入全部正余额，包括小数，仍检查上下限。|
+|`要牌`|玩家抽一张，庄家秘密决策一次。玩家达到或超过 21 后结算。|
+|`加倍`|追加等额赌注并要牌，默认仅首次行动可用；成功后仍可继续。|
+|`停牌`|按当前停牌策略结算。|
+|`帮助`、`规则`|查看普通指令、牌局规则。|
+|`余额`、`战绩`|查询当前钱包、赌注或历史统计，不消耗行动。|
+
+同局共用 52 张。A 先算 11，超点后逐张减 10。同分或双方均超过 21 平局，单方爆牌负，其余比大小。庄家起手 21 不提前亮牌，玩家可以追平；玩家起手 21 直接亮牌。平局退本金，失败返还 0。
+
+## 城市生活 · V0.3
+
+所有地点都是引导，直接输入指令即可。按当前等级判定。升级需 5L²+15 EXP，经验保留，可连升；每局胜 3–8，平负 1，取消不计。
+
+|指令|用途|
+|---|---|
+|`个人信息` / `更衣室`|查看姓名、等级、经验、当前称号或换装引导。|
+|`改名 夜 风` / `重置名字`|自定义名称，支持空格和 Unicode，默认「玩家」。|
+|`我的称号` / `称号 咸鱼` / `卸下称号`|查拥有列表、装备、卸下。初始没有称号。|
+|`签到`|本地每日 0 点刷新。资金 50–150，经验 5–15；每连签 3 天两项 ×3，暴击仅资金再 ×3。重复签到只查看。运势 0–100，不影响收益。|
+|`补签`|消耗 1 张补签卡，仅修复昨天断签，须前天有记录；不补奖励，不重算已发奖励。只保留最近 3 天明细，连签天数另计。|
+|`背包` / `充能 3`|查看道具；消耗 3 片四叶草，默认 1，每片只对次日 +5 个百分点，错过即失效。暴击率按签到前等级 min(50,10log₂(L+1)) 加充能，上限 100%。|
+|`商店` / `购买 四叶草 2` / `购买 03 5`|Lv.2 开放；名称或编号，默认 1，正整数。经验礼盒逐件按新等级定价并开启，余额不足整单取消。|
+|`银行` / `存款 100` / `存款 全部`|Lv.3 起开新存单。每笔锁定日利率，满 24 小时计一次单利，最多 7 次，活期不计息。|
+|`存单` / `存单 1` / `取款 1` / `取款 全部`|查存单、领取满 24 小时的本息并删除，全部跳过未满的；降级仍可查取。|
+
+01 补签卡 100、02 咸鱼 1000（唯一，自动佩戴）、03 小号经验礼盒 100/10 EXP、04 中号经验礼盒 500/60 EXP、05 大号经验礼盒 3000/400 EXP、06 四叶草 20。Lv.2 起，每升一级 01、06 增加基础价的 2.5%，其余 10%，Lv.22 封顶，单价四舍五入。
+
+## 存档与身份
+
+- `存档` 查看菜单，`存档信息` 查看首次主动设置的名称、创建日期和版本、文件导入次数、状态及完整 ID。`存档码` / `复制存档码` 获取 64 位十六进制身份码，NC- 前缀短码仅取前 12 位。改名、迁移均保留 ID；它标识档案而非实际操作者。
+- `导出存档` 下载加密文本 .neoncity，含近期聊天、完整未完局、昵称、钱包、设定和当前档案。不要公开分享私密内容。文件不含其他本机备份。`导入存档` 选文件预览，再发 `确认导入` 或 `取消导入`。V0.4 从新档开始，不读取 V0.1–V0.3。
+- `存档备份` 查看最近三份，`恢复备份 1` 预览最新备份，后续同导入。导入、恢复、完整重置及首次 GM 操作前备份。恢复与重置不是彻底删除。浏览器本地数据清理可能导致备份和标记历史丢失。
+
+## 隐藏控制台
+
+首次有效的非外观修改或 peek、deck，须 `confirm` 执行，`cancel` 或其他输入取消（无待确认时 cancel 仍为退注）。查询、失败操作、theme、currency、position、quick、sidebar、time 及其单项恢复不标记。clear 如仅重置外观或没有规则变化也不标记。GM 标记随档永久记录；同一浏览器来源恢复相同 ID 的旧档也会继承。未来可完成成就，不可领取成就奖励。完整重置是新身份，不清除旧 ID 的记录。
+
+V0.3 仅新增两项：`interest 20`（非负有限小数百分比，只改新存单），`exp 1000`（自然数，累计经验，自动反算等级）。查询 `get interest`、`get exp`；恢复 `clear interest`、`clear exp`。单独 `clear` 不清除经验。无暴击参数。
+
+`gm` 随时进入，`exit` 退出。英文关键字忽略大小写；货币文本原样保留。控制台不提供帮助菜单。设置立即生效，不追溯已执行的抽牌、下注或结算。退出清空控制台消息，刷新也退出；设置、手牌和指定牌随本机存档保留。
+
+**校验**：自然数只收 0–9 数字串，含 0，不收 `-1`、`1.0`、`1e3`。有限小数可写整数或小数（如 `-0.125`、`.5`），不收分数、科学记数、千位逗号、NaN 或 Infinity。参数个数、范围、牌局条件不符时拒绝操作。金额按十进制精确计算，不强制两位小数。
+
+### 钱包、补助与赌注
+
+|示例|规则及缺省值|
+|---|---|
+|`money 100`|直接设余额，可负。不会立即触发补助或修改历史最高。|
+|`money add 2.5`、`money remove 20`|增加、减少非负金额。|
+|`minbet 0`、`maxbet 0`|自然数，均默认 0（该方向无限制）。非零时最小值不能超过最大值；实际赌注须为正且资金足够。上限也约束加倍后的总注。|
+|`decimal on`|手输小数下注开关，默认 off。|
+|`subsidy 50`|非负补助金额或目标值，默认 50。|
+|`subsidy on`、`subsidy off`|补助开关，默认 off。|
+|`threshold 10`|非负门槛，结算后余额严格低于它才触发，含负余额。|
+|`subsidymode 1`|1 补至目标（默认，不倒扣）；2 固定增加。每局结算至多一次，只有实发才计数。|
+|`reward 2`|普通胜利返还系数，允许任意正负有限小数及 0。|
+|`blackjack on`|起手 21 额外奖金开关，默认 off，关闭保留系数。|
+|`bjreward 0.5`|额外系数，默认 0，允许负数。仅玩家起手 21 且获胜时叠加。|
+
+开局即扣款。胜返 = 总注 ×（reward + 适用的 bjreward）；净收益 = 返还 − 总注。例：下注 20，reward 为 -1，胜返 -20，净收益 -40。即便赢钱为负，仍计胜。双方 Blackjack 平局不加奖。
+
+### 庄家
+
+`chance 17 33.333` 设置百分数（0 至 100，不写 %）。`chance all 0` 批量调整。档位只能用下表整数或 all。
+
+|档位|11（≤11）|12|13|14|15|16|17|18|19|20|21（≥21）|
+|---|---|---|---|---|---|---|---|---|---|---|---|
+|默认 %|100|90|80|70|60|50|30|15|5|0|0|
+
+`stand 1` 主动停牌时独立决定一次（默认）；`stand 2` 立即结算；`stand 3` 持续决策，直到不抽或无牌可抽。每抽一张重新计分，爆牌也按 21 档。起手 Blackjack 后再抽仍标记起手牌型，按最终分数结算。玩家自动结束时只执行本次同步决策。
+
+### 牌局干预（仅有进行中的牌局时）
+
+|示例|作用|
+|---|---|
+|`peek`|查看庄家手牌和点数。|
+|`deck`|查看剩余牌，左端先抽。指定牌优先于自然顺序。|
+|`next player ♠A`、`next dealer ♥K`|分别预留下一张，可用 ♠ ♥ ♣ ♦ 加 A、2–10、J、Q、K，支持花色 emoji。只能选尚未发出、未被对方预留的牌；同方重设会释放旧牌。不会强迫庄家行动。|
+|`cancel`|退还总注并结束本局，不计战绩、补助。|
+|`bet 100`|修改本局总赌注，补扣或退回差额，仍须正数、满足限额和资金要求。|
+
+`doublelimit off` 允许多次加倍，`doublelimit on` 恢复首次限制；这项设置无需开局。
+
+### 货币与界面
+
+|示例|作用|
+|---|---|
+|`currency 💎金币`、`currency "City Coin "`|默认 `$`。支持 Unicode、空格、emoji，应用不设字数上限。外层英文双引号可保留首尾空格。历史消息保留发出时格式。|
+|`position 1`、`position 2`|1 前缀（默认），2 后缀。|
+|`theme day`、`theme night`|日间或夜间（默认）。|
+|`quick off`、`sidebar off`、`time off`|分别隐藏快捷栏、桌面侧栏、时间。均默认 on，手机侧栏自动收起。|
+
+### 战绩
+
+`stats 字段 值`，如 `stats win 100`。各项独立，可不符合真实历史；总局数始终等于胜、平、负之和。修改后继续累计。
+
+- `win` 胜、`loss` 负、`draw` 平、`bj` 玩家起手 Blackjack 次数、`subsidycount` 实发补助次数：自然数，默认 0。
+- `high` 最高余额（默认 100）、`subsidy` 累计实发补助（默认 0）：非负金额。
+- `profit` 累计牌局净收益（不含补助和手动改款），可负，默认 0。旧版没有记录的项目从零开始。
+
+### 查询、恢复与存档
+
+- `get money`、`get bet`、`get reward` 等：get 加任一设置名。`get chance` / `get chance 17`，`get stats` / `get stats win` 查询整组或单项。
+- `clear`：仅恢复所有规则和界面，保留余额、战绩、聊天及当前牌局。`clear reward` 等恢复单项；`clear subsidy` 同时恢复金额和开关，`clear currency` 同时恢复位置。`clear chance` / `clear chance 17` 恢复整组或单档。
+- `clear stats` / `clear stats win` 重置战绩或单项；`clear money` 余额回到 100。`clear next` 释放双方预留牌。
+- **`clear all` 后紧接 `clear all confirm` 才重置 V0.4 当前角色并生成新 ID**，重置前保留本地备份。其他非空输入取消待确认。
+- 本地与文件使用 AES-256-GCM，密钥内置，无需口令。离线保护不能证明玩家身份或抵御有意改写客户端。直接打开不同本地文件可能被浏览器隔离。不要同时在多个窗口修改同一存档。隐藏入口不是权限保护。
+
+*/
+// V0.2: exact signed decimal strings, including in snapshots
+const check=(ok,msg='数值非法或参数不正确')=>{if(!ok)throw new Error(msg)};
+function parts(x){let [a,b='']=String(x).split('.');return [BigInt(a+b),b.length]}
+function fmt(n,k){let t=(n<0n?-n:n).toString().padStart(k+1,'0');return (n<0n?'-':'')+(k?(t.slice(0,-k)+'.'+t.slice(-k)).replace(/0+$/,'').replace(/\.$/,''):t)}
+function calc(x,y,op){let [a,i]=parts(x),[b,j]=parts(y),k=Math.max(i,j);if(op==='*')return fmt(a*b,i+j);a*=10n**BigInt(k-i);b*=10n**BigInt(k-j);return op==='?'?(a===b?0:a>b?1:-1):fmt(op==='+'?a+b:a-b,k)}
+const add=(a,b)=>calc(a,b,'+'),sub=(a,b)=>calc(a,b,'-'),mul=(a,b)=>calc(a,b,'*'),cmp=(a,b)=>calc(a,b,'?');
+function num(v,type='signed'){check((type==='nat'?/^\d+$/:/^[+-]?(?:\d+|\d*\.\d+)$/).test(v));let x=fmt(...parts(v));check(type==='signed'||cmp(x,0)>=0);return x}
+const defaults=()=>({minbet:'0',maxbet:'0',threshold:'10',subsidy:'50',interest:'20',aidEnabled:'off',subsidymode:'1',reward:'2',blackjack:'off',bjreward:'0',stand:'1',decimal:'off',doublelimit:'on',chance:['100','90','80','70','60','50','30','15','5','0','0'],currency:'$',position:'1',theme:'night',quick:'on',sidebar:'on',time:'on'});
+const baseStats=()=>({win:'0',loss:'0',draw:'0',bj:'0',high:'100',subsidy:'0',subsidycount:'0',profit:'0'});
+const fresh=()=>({cash:'100',identity:identity(),life:resident(),cfg:defaults(),stats:baseStats(),city:true,game:null,log:[]});
+let s=fresh(),gm=false,consoleLog=[],pending=false;
+const key='neoncity.identity.1',bet=()=>s.game?.bet||'0',total=()=>add(add(s.stats.win,s.stats.loss),s.stats.draw);
+function money(n){let {currency:c,position:p}=s.cfg;let [a,b]=String(n).replace(/^-/,'').split('.');let v=a.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(b?'.'+b:'');return (cmp(n,0)<0?'-':'')+(p==='1'?c+v:v+c)}
+function logTo(list,w,text){list.push([w,text,new Date().toTimeString().slice(0,5)]);if(list.length>100)list.shift()}
+const say=(w,t)=>logTo(s.log,w,t),reply=t=>logTo(consoleLog,3,t);
+function welcome(){say(0,'🌃 出租车停在霓虹大道。你摸了摸口袋，旅程从这里开始。\n✨ 欢迎来到 NEON CITY。');say(1,'💵 初始资金：'+money(s.cash));say(3,'🎰 输入「签到」领取今日奖励，「帮助」查看城市指令。')}
+const hand=h=>h.map(card).join(' ')+'（'+score(h)+'点）';
+function validBet(v,available){const c=s.cfg;check(cmp(v,0)>0,'赌注必须大于零');check(cmp(v,c.minbet)>=0,'最低赌注 '+money(c.minbet));check(c.maxbet==='0'||cmp(v,c.maxbet)<=0,'最高赌注 '+money(c.maxbet));check(cmp(v,available)<=0,'资金不足，请及时补充资金')}
+function changeBet(g,b){let delta=sub(b,g.bet);validBet(b,add(s.cash,g.bet));s.cash=sub(s.cash,delta);g.bet=b}
+function draw(g,who){let other=who==='player'?'dealer':'player',target=g.next[who];let idx=target==null?g.deck.length-1:g.deck.indexOf(target);if(g.deck[idx]===g.next[other])idx--;if(idx<0)return false;delete g.next[who];(who==='player'?g.p:g.d).push(g.deck.splice(idx,1)[0]);return true}
+function roll(percent){if(percent==='0'||percent==='100')return percent==='100';let [n,k]=parts(percent);let digits=n.toString().padStart(2+k,'0');for(let x of digits){let r=random(10);if(r!==+x)return r<+x}return false}
+function dealer(g){return roll(s.cfg.chance[Math.max(11,Math.min(21,score(g.d)))-11])&&draw(g,'dealer')}
+function natural(h){return score(h.slice(0,2))===21}
+function settle(g){let c=s.cfg,t=s.stats,p=score(g.p),d=score(g.d),out=result(p,d),bj=natural(g.p);
+let factor=out==='draw'?'1':out==='loss'?'0':add(c.reward,bj&&c.blackjack==='on'?c.bjreward:0);
+let paid=mul(g.bet,factor),net=sub(paid,g.bet);s.cash=add(s.cash,paid);s.game=null;t[out]=add(t[out],1);if(bj)t.bj=add(t.bj,1);t.profit=add(t.profit,net);
+let lines=['🎴 你的手牌：'+hand(g.p),'🎩 庄家手牌：'+hand(g.d)];if(bj)lines.push('✨ 玩家起手 BLACKJACK！');if(natural(g.d))lines.push('✨ 庄家起手 BLACKJACK！');if(p>21||d>21)lines.push('💥 '+(p>21&&d>21?'双方':p>21?'玩家':'庄家')+'爆牌');
+lines.push({win:'🏆 你赢了！',draw:'⚖️ 平局',loss:'🥀 庄家获胜'}[out],`💰 结算 ${money(paid)} · 净收益 ${cmp(net,0)>0?'+':''}${money(net)}`,'💵 余额：'+money(s.cash));say(2,lines.join('\n'));
+if(c.aidEnabled==='on'&&cmp(s.cash,c.threshold)<0){let a=c.subsidymode==='1'?sub(c.subsidy,s.cash):c.subsidy;if(cmp(a,0)>0){s.cash=add(s.cash,a);t.subsidy=add(t.subsidy,a);t.subsidycount=add(t.subsidycount,1);say(1,`📨 你收到了城市补助 +${money(a)} · 余额 ${money(s.cash)}`)}}peak();say(0,earn(out==='win'?3+random(6):1))}
+const doubleOK=g=>g.p.length===2||s.cfg.doublelimit==='off';
+function showHand(g){say(2,`🎴 你的手牌：${hand(g.p)}\n🎩 庄家明牌：${card(g.up)}\n📌 请发送「要牌」「停牌」${doubleOK(g)?'「加倍」':''}`)}
+function play(t){const c=s.cfg,g=s.game,r=s.stats;
+if(t==='余额')return say(1,`💵 可用 ${money(s.cash)} · 当前赌注 ${money(bet())}`);
+if(t==='战绩')return say(3,`🏆 共 ${total()} 局 · ${r.win} 胜 ${r.draw} 平 ${r.loss} 负\n🃏 Blackjack ${r.bj} 次 · 净收益 ${money(r.profit)}\n💰 最高余额 ${money(r.high)} · 累计补助 ${money(r.subsidy)}（${r.subsidycount} 次）`);
+if(t==='帮助')return say(3,'⌨️ 21点 20 / 21点 梭哈\n🎲 要牌 / 停牌 / 加倍\n📖 余额 / 战绩 / 规则 / 帮助');
+if(t==='规则')return say(3,`📖 共用 52 张，J/Q/K 算 10，A 算 11 或 1。\n🪙 手输正${c.decimal==='on'?'数':'整数'}，下限 ${c.minbet==='0'?'不限':money(c.minbet)}，上限 ${c.maxbet==='0'?'不限':money(c.maxbet)}。梭哈投入全部余额。\n🃏 ${c.doublelimit==='on'?'首次行动':'行动时'}可加倍并抽牌。每次抽牌后庄家秘密决策。主动停牌后${['','庄家决策一次','立即结算','庄家持续决策至停牌'][c.stand]}。\n🎩 玩家满 21 亮牌，庄家起手 21 仍隐藏。同点或双方爆牌平局，单方爆牌负。\n💵 胜返总注 × ${c.reward}${c.blackjack==='on'?'，起手 Blackjack 胜利另加总注 × '+c.bjreward:''}，平退本金，负不返。${c.aidEnabled==='on'?'结算后不足 '+money(c.threshold)+(c.subsidymode==='1'?' 补至 ':' 补助 ')+money(c.subsidy):''}`);
+if(t.startsWith('21点')){check(!g,'本局尚未结束');let v=t.slice(3).trim();if(v==='梭哈')check(cmp(s.cash,0)>0,'资金不足，请及时补充资金');let b=v==='梭哈'?s.cash:num(v,c.decimal==='on'?'positive':'nat');validBet(b,s.cash);
+let deck=shuffle(),p=[deck.pop(),deck.pop()],d=[deck.pop(),deck.pop()];if(s.city){say(0,'🚕 你走进霓虹赌场，庄家把牌推到你面前。');s.city=false}s.cash=sub(s.cash,b);s.game={deck,p,d,up:d[random(2)],bet:b,next:{}};say(2,'🎲 21点开始！已投入 -'+money(b));return natural(p)?settle(s.game):showHand(s.game)}
+check(['加倍','要牌','停牌'].includes(t),'未识别指令，请输入「帮助」');check(g,'请先开始牌局');
+if(t==='停牌'){if(c.stand==='1')dealer(g);if(c.stand==='3')while(g.deck.length&&dealer(g)){}return settle(g)}
+if(t==='加倍'){check(doubleOK(g),'本次不能加倍，请要牌或停牌');changeBet(g,mul(g.bet,2));say(2,'🔥 加倍成功 · 总注 '+money(g.bet))}
+if(!draw(g,'player'))return settle(g);say(2,'🃏 你抽到了 '+card(g.p.at(-1)));dealer(g);return score(g.p)>=21?settle(g):showHand(g)}
+
+// City Life: persistent values are strings for decimal money and unbounded integers.
+function resident(){return {name:'玩家',title:'',titles:[],xp:'0',tickets:'0',leaves:'0',days:{},boost:{},latest:null,notes:[],serial:'0'}}
+const DAY=86400000;
+function today(){const d=new Date(Date.now());return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/DAY}
+function threshold(l){return 5n*(l-1n)*l*(2n*l-1n)/6n+15n*(l-1n)}
+function rank(x=s.life.xp){let v=BigInt(x),lo=1n,hi=2n;while(threshold(hi)<=v)hi*=2n;while(hi-lo>1n){const mid=(lo+hi)/2n;if(threshold(mid)<=v)lo=mid;else hi=mid}return lo}
+function progress(){const l=rank(),now=BigInt(s.life.xp)-threshold(l),need=5n*l*l+15n;return {l,now,need,percent:Number(now*1000n/need)/10,text:`Lv.${l} · ${now}/${need} EXP`}}
+function earn(n){const before=rank();s.life.xp=add(s.life.xp,n);const p=progress();let text=`✨ 经验 +${n} · ${p.text}`;if(p.l>before){text+=`\n🎉 Lv.${before} → Lv.${p.l}`;if(before<2n&&p.l>=2n)text+='\n🔓 商店已解锁';if(before<3n&&p.l>=3n)text+='\n🔓 银行已解锁'}return text}
+function peak(){if(cmp(s.cash,s.stats.high)>0)s.stats.high=s.cash}
+function prune(day=today()){const u=s.life;for(let k of Object.keys(u.days))if(+k<day-2)delete u.days[k];for(let k of Object.keys(u.boost))if(+k<day)delete u.boost[k]}
+function streak(d=today()){let a=s.life.days;return a[d]?.run||a[d-1]?.run||0}
+function crit(d){return Math.min(100,10*Math.log2(Number(rank()>31n?31n:rank())+1)+5*(s.life.boost[d]||0))}
+function luck(){for(;;){const v=Math.round(50+18*Math.sqrt(-2*Math.log((random(1e9)+1)/1e9))*Math.cos(2*Math.PI*random(1e9)/1e9));if(v>=0&&v<=100)return v}}
+function forecast(v){return ['天谴','大凶','凶','小凶','平','小吉','大吉','鸿运','天命'][[0,9,24,39,59,74,89,99,100].findIndex(x=>v<=x)]}
+function daily(d,repair){const u=s.life,h=u.days;check(u.latest===null||d>=u.latest,'设备日期早于上次签到，请检查系统时间');
+ if(repair){check(!h[d-1],'昨天已签到');check(h[d-2],'仅能补上昨天断开的连签');check(cmp(u.tickets,1)>=0,'缺少补签卡');u.tickets=sub(u.tickets,1);h[d-1]={run:h[d-2].run+1,repair:true};if(h[d])h[d].run=h[d-1].run+1;u.latest=h[d]?d:d-1;return say(0,`🎫 已补签昨天 · 连签 ${streak(d)} 天。仅恢复天数，不补发或重算奖励。`)}
+ let info=`💎 ${u.name}，你好！ · ${u.title?'【'+u.title+'】':'暂无称号'}`;
+ if(!h[d]){const run=streak(d)+1,m=run%3===0?3:1,rate=crit(d),hit=random(1e9)<rate*1e7,amount=(50+random(101))*m*(hit?3:1),xp=(5+random(11))*m;
+ h[d]={run,rate,hit,amount,xp,luck:luck()};u.latest=d;delete u.boost[d];s.cash=add(s.cash,amount);peak();info+=`\n📅 签到成功${m===3?' · 连签奖励 ×3':''} · 暴击率 ${rate.toFixed(2)}%${hit?' · 🍀 资金暴击 ×3':''}\n💰 +${money(amount)}\n${earn(xp)}`}
+ else info+='\n📅 今天已签到，不重复发奖 · '+progress().text;
+ const a=h[d];say(0,`${info}\n🔮 今日运势 ${a.luck}/100 · ${forecast(a.luck)}\n🔥 连签 ${a.run} 天${a.run%3===2?' · 明日三倍':''}\n💵 余额 ${money(s.cash)}`)}
+const products=[['补签卡',100,0],['咸鱼',1000,0],['小号经验礼盒',100,10],['中号经验礼盒',500,60],['大号经验礼盒',3000,400],['四叶草',20,0]];
+function price(i,l){let n=Math.max(0,Number(l>22n?22n:l)-2);return Math.floor((products[i][1]*(40+n*([0,5].includes(i)?1:4))+20)/40)}
+// Quote by price bands, equivalent to opening boxes individually, bounded by 21 bands.
+function quote(i,q){let count=BigInt(q),x=BigInt(s.life.xp),sum=0n,step=BigInt(products[i][2]);while(count>0n){const l=rank(x);let take=count;if(step&&l<22n){let until=(threshold(l+1n)-x+step-1n)/step;if(until<take)take=until}sum+=take*BigInt(price(i,l));x+=take*step;count-=take}return String(sum)}
+function quantity(v='1'){let n=num(v,'nat');check(n!=='0','数量必须为正整数');return n}
+function shop(a){const l=rank(),u=s.life;check(l>=2n,'商店需要 Lv.2');if(a[0]==='商店')return say(0,'🛍️ 城市商店 · 当前单价\n'+products.map(([name,base,x],i)=>`🧾 0${i+1} ${name} · ${money(price(i,l))} · ${x?'+'+x+' EXP':['补昨天断签','永久称号','','','','次日暴击 +5%'][i]}`).join('\n')+'\n📌 购买 四叶草 2 / 购买 03 5 · 礼盒逐件调价，余额不足整单取消');
+ check(a.length===2||a.length===3,'格式：购买 商品名 数量');const i=products.findIndex(([n],j)=>a[1]===n||a[1]==='0'+(j+1)||a[1]===String(j+1)||(j===1&&['称号咸鱼','称号「咸鱼」'].includes(a[1])));check(i>=0,'没有此商品');const q=quantity(a[2]),[name,,x]=products[i];if(i===1)check(q==='1'&&!u.titles.includes(name),'称号只能拥有一份');const cost=quote(i,q);check(cmp(cost,s.cash)<=0,'整单需要 '+money(cost)+'，余额不足，未扣款');s.cash=sub(s.cash,cost);let note='';if(x)note='\n'+earn(mul(q,x));else if(i===1){u.titles.push(name);u.title=name;note=' · 已佩戴'}else{let k=i===0?'tickets':'leaves';u[k]=add(u[k],q)}say(0,`🛍️ ${name} × ${q} · -${money(cost)}${note}\n💵 余额 ${money(s.cash)}`)}
+function interest(n,now){let days=Math.min(7,Math.max(0,Math.floor((now-n.start)/DAY)));return {days,value:mul(mul(n.amount,n.rate),mul(days,'0.01'))}}
+function bank(a){const u=s.life,now=Date.now(),[op,id]=a;check(a.length<=2);if(op==='存款'){check(rank()>=3n,'存款需要 Lv.3');let amount=id==='全部'?s.cash:num(id,'positive');check(cmp(amount,0)>0&&cmp(amount,s.cash)<=0,'请输入正数且不超过活期余额');s.cash=sub(s.cash,amount);u.serial=add(u.serial,1);u.notes.push({id:u.serial,amount,start:now,rate:s.cfg.interest});return say(1,`🔒 存单 #${u.serial} · 存入 ${money(amount)} · 锁定日利率 ${s.cfg.interest}%\n🕒 满 24 小时可取 · 活期 ${money(s.cash)}`)}
+ const locked=rank()<3n;check(!locked||u.notes.length,'银行需要 Lv.3');let all=id==='全部'||!id;if(op==='取款')check(id,'请输入存单号或全部');let chosen=all?u.notes:u.notes.filter(n=>n.id===id.replace(/^#?0*/,''));check(all||chosen.length,'存单不存在或已领取');let principal='0',gain='0',lines=[],paid=new Set();
+ for(const n of chosen){const {days,value}=interest(n,now);if(op==='取款'&&!days)continue;principal=add(principal,n.amount);gain=add(gain,value);paid.add(n.id);lines.push(`📜 #${n.id} · ${money(n.amount)} · 日息 ${n.rate}% · ${new Date(n.start).toLocaleString()}\n🕒 ${days} 天计息 · 利息 ${money(value)} · ${days?'可取 '+money(add(n.amount,value)):'解锁 '+new Date(n.start+DAY).toLocaleString()}`)}
+ const sum=add(principal,gain);if(op==='取款'){check(paid.size,'未满 24 小时或无可取存单');u.notes=u.notes.filter(n=>!paid.has(n.id));s.cash=add(s.cash,sum);peak();return say(1,`💰 已取 ${paid.size} 笔 · 本金 ${money(principal)} · 利息 ${money(gain)}\n💵 活期 ${money(s.cash)}`)}
+ say(1,[`🏦 活期 ${money(s.cash)} · ${all?'总资产':'活期与本单合计'} ${money(add(s.cash,sum))}`,`🔒 定期 ${money(principal)} · 利息 ${money(gain)}`,locked?'🔐 等级不足，仅可查看和支取已有存单':`📌 新存单日息 ${s.cfg.interest}% · 满 24 小时可取，单利最多 7 天 · 存款 100`,...lines,'📌 存单 1 / 取款 1 / 取款 全部'].join('\n'))}
+function city(text){const u=s.life,d=today(),a=text.normalize('NFKC').split(/\s+/),[k,arg]=a;prune(d);
+ switch(k){
+ case '帮助':return say(3,'💾 存档 / 存档信息 / 导出存档 / 导入存档\n🌃 提升等级解锁更多地点，直接发指令，无需先进入场所。\n⭐ 签到 / 补签 / 个人信息 / 背包 / 充能 1\n👔 更衣室 / 改名 名字 / 我的称号 / 称号 咸鱼 / 卸下称号 / 重置名字\n🛍️ Lv.2 商店 · 购买 四叶草 2\n🏦 Lv.3 银行 · 存款 100 / 存单 / 取款 全部\n🎲 21点 20 / 21点 梭哈 / 要牌 / 停牌 / 加倍\n📖 余额 / 规则 / 战绩 / 帮助');
+ case '改名':check(arg,'请输入名称');u.name=text.replace(/^改名\s+/,'');s.identity.first??=u.name;return say(0,'💎 你好，'+u.name);
+ case '重置名字':u.name='玩家';return say(0,'💎 已恢复默认名称');
+ case '称号':check(a.length===2&&u.titles.includes(arg),'尚未拥有该称号');u.title=arg;return say(0,'🏷️ 已佩戴【'+arg+'】');
+ case '卸下称号':u.title='';return say(0,'🏷️ 已卸下称号');
+ case '我的称号':case '更衣室':return say(0,`👔 更衣室 · ${u.name}\n🏷️ 佩戴：${u.title||'无'} · 拥有：${u.titles.join('、')||'无'}\n📌 改名 新名字 / 重置名字 / 称号 咸鱼 / 卸下称号`);
+ case '个人信息':return say(0,`💎 ${u.name} · ${u.title||'暂无称号'}\n⭐ ${progress().text} · 累计 ${u.xp} EXP\n💵 ${money(s.cash)} · 连签 ${streak()} 天`);
+ case '签到':case '补签':check(a.length===1);return daily(d,k==='补签');
+ case '商店':case '购买':return shop(a);
+ case '充能':{check(a.length<=2);let n=quantity(arg);check(cmp(n,u.leaves)<=0,'四叶草不足');check(+n<=Math.ceil((100-crit(d+1))/5),'充能过量，最多再用 '+Math.ceil((100-crit(d+1))/5)+' 个');u.leaves=sub(u.leaves,n);u.boost[d+1]=(u.boost[d+1]||0)+Number(n);return say(0,`🍀 明日已充能 ${u.boost[d+1]} 次 · 预计暴击率 ${crit(d+1).toFixed(2)}% · 剩余 ${u.leaves}`)}
+ case '背包':return say(0,`🎒 补签卡 × ${u.tickets} · 四叶草 × ${u.leaves}\n🍀 今日${u.days[d]?'已签到':'充能 '+(u.boost[d]||0)+' 次'} · 明日充能 ${u.boost[d+1]||0} 次 · 预计 ${crit(d+1).toFixed(2)}%\n📌 补签 / 充能 1`);
+ case '银行':case '存款':case '取款':case '存单':return bank(a);
+ default:return play(a.join(' '))}}
+function profile(){$('flag').hidden=!s.identity.mark;const p=progress(),u=s.life;$('who').textContent='💎 '+u.name+(u.title?' 【'+u.title+'】':'');$('xp').textContent=p.text;$('bar').value=p.percent;$('run').textContent='🔥 连签 '+streak()+' 天'}
+
+// GM parser. Never write console messages into the player snapshot.
+const switches=['quick','sidebar','time','decimal','blackjack','doublelimit'];
+const choice={stand:['1','2','3'],position:['1','2'],subsidymode:['1','2'],theme:['day','night']};
+const slot=x=>{check(/^(1[1-9]|20|21)$/.test(x));return +x-11};
+function admin(raw){const tokens=raw.trim().toLowerCase().split(/\s+/),[k,a,b]=tokens,n=tokens.length,c=s.cfg,t=s.stats,g=s.game,def=defaults(),stats=baseStats(),confirmed=pending;pending=false;
+if(k==='exit'&&n===1){gm=false;consoleLog=[];return}
+if(k==='clear'&&a==='all'){if(n===2){pending=true;return '⚠️ 将重置并创建新身份，原存档会备份。请二次确认。'}check(n===3&&b==='confirm'&&confirmed,'未确认，不执行重置');s=fresh();welcome();return '全部进度已重置'}
+if(k==='clear'&&n===1){s.cfg=def;return '规则和界面已恢复，进度保留'}
+if(k==='exp'||a==='exp'&&['clear','get'].includes(k)){check(n===2);if(k!=='get')s.life.xp=k==='clear'?'0':num(a,'nat');return 'exp = '+s.life.xp+' · '+progress().text}
+if(k==='interest'){check(n===2);c.interest=num(a,'positive');return 'interest = '+c.interest+'%'}
+if(k==='get'||k==='clear'){
+let reset=k==='clear';check(n===2||n===3&&['stats','chance'].includes(a));
+if(a==='stats'){if(b){check(Object.hasOwn(stats,b));if(reset)t[b]=stats[b];return b+' = '+t[b]}if(reset)s.stats=stats;return Object.entries(s.stats).map(([x,y])=>x+' = '+y).join('\n')}
+if(a==='chance'){if(b){let i=slot(b);if(reset)c.chance[i]=def.chance[i];return b+' = '+c.chance[i]+'%'}if(reset)c.chance=def.chance;return c.chance.map((v,i)=>(i+11)+': '+v+'%').join(' · ')}
+if(a==='money'){if(reset)s.cash='100';return 'money = '+s.cash}
+if(a==='bet'&&!reset)return 'bet = '+bet();if(a==='next'&&reset){check(g,'无牌局');g.next={};return '已释放预留牌'}
+check(Object.hasOwn(def,a));if(reset){c[a]=def[a];if(a==='currency')c.position='1';if(a==='subsidy')c.aidEnabled='off'}return a+' = '+c[a]+(a==='subsidy'?' '+c.aidEnabled:'')}
+if(k==='money'){let v;if(n===2)v=num(a);else{check(n===3&&['add','remove'].includes(a));v=(a==='add'?add:sub)(s.cash,num(b,'positive'))}s.cash=v;return 'money = '+v}
+if(k==='stats'){check(n===3&&Object.hasOwn(stats,a));t[a]=num(b,a==='profit'?'signed':['high','subsidy'].includes(a)?'positive':'nat');return a+' = '+t[a]}
+if(k==='chance'){check(n===3);let v=num(b,'positive');check(cmp(v,100)<=0,'概率必须在 0 到 100 之间');if(a==='all')c.chance.fill(v);else c.chance[slot(a)]=v;return a+' = '+v+'%'}
+if(k==='currency'){let text=raw.trim().replace(/^currency\s+/i,'');check(n>1);if(text.length>=2&&text.startsWith('"')&&text.endsWith('"'))text=text.slice(1,-1);c.currency=text;return 'currency = '+text}
+if(['peek','deck','cancel','bet','next'].includes(k)){
+check(g,'无进行中的牌局');check(n===(k==='next'?3:k==='bet'?2:1));
+if(k==='peek')return hand(g.d);if(k==='deck')return g.deck.slice().reverse().map(card).join(' ')+'\n'+Object.entries(g.next).map(([x,y])=>x+': '+card(y)).join(' ');
+if(k==='cancel'){s.cash=add(s.cash,g.bet);s.game=null;return '已退回 '+money(g.bet)}
+if(k==='bet'){changeBet(g,num(a,'positive'));return 'bet = '+g.bet}
+check(a==='dealer'||a==='player');const id=g.deck.find(i=>card(i).replace(/\ufe0f/g,'')===b.toUpperCase().replace(/[\ufe0e\ufe0f]/g,''));check(id!==undefined&&id!==g.next[a==='player'?'dealer':'player'],'牌面无效、已发出或已预留');g.next[a]=id;return a+' → '+card(id)}
+check(n===2);let value=a;
+if(k==='subsidy'&&['on','off'].includes(a)){c.aidEnabled=a;return 'subsidy '+a}
+if(switches.includes(k))check(a==='on'||a==='off');else if(Object.hasOwn(choice,k))check(choice[k].includes(a));
+else if(['minbet','maxbet'].includes(k)){value=num(a,'nat');const l=k==='minbet'?value:c.minbet,h=k==='maxbet'?value:c.maxbet;check(h==='0'||cmp(l,h)<=0,'最低赌注不能高于最高赌注')}
+else if(['reward','bjreward','threshold','subsidy'].includes(k))value=num(a,k.endsWith('reward')?'signed':'positive');else check(false,'未知指令');
+c[k]=value;return k+' = '+value}
+function render(){profile();let g=s.game,c=s.cfg,t=s.stats;document.body.className=[c.theme,gm?'console':'',c.time==='off'?'noTime':'',c.sidebar==='off'?'wide':''].join(' ');skyline();
+$('cash').textContent=money(s.cash);$('stake').textContent=money(bet());$('mini').textContent=money(s.cash)+(g?' · 注 '+money(bet()):'');$('total').textContent=total();$('record').textContent=[t.win,t.draw,t.loss].join(' / ');$('bj').textContent=t.bj;$('place').textContent=gm?'GM CONSOLE':s.city?'霓虹大道':'霓虹赌场 · 21点';$('cmd').placeholder=gm?'> _':g?'输入要牌或停牌…':'输入指令，例如 21点 20';
+const log=$('log');log.replaceChildren();for(const [w,text,tm] of gm?consoleLog:s.log){let el=document.createElement('article'),[icon,name,color,bg]=roles[w];el.style.setProperty('--bg',bg);el.style.setProperty('--c',c.theme==='day'?['#69329b','#116145','#875416','#415078','#165db2'][w]:color);el.innerHTML='<span></span><div><b></b><time></time><p></p></div>';el.firstChild.textContent=icon;el.querySelector('b').textContent=gm?(w===4?'INPUT':'CONSOLE'):(w===4?s.life.name:name);el.querySelector('time').textContent=tm;el.querySelector('p').textContent=text;log.append(el)}
+let list=g?['要牌','停牌',...(doubleOK(g)?['加倍']:[]),'规则','战绩']:['签到','21点 20','存档','商店','银行','背包','更衣室','帮助','战绩','21点 10','21点 梭哈'];if(waiting)list=['确认导入','取消导入'];else if(s.log.at(-2)?.[1]==='存档')list=['存档信息','导出存档','导入存档','存档备份','帮助'];let keys=$('keys');keys.replaceChildren();if(!gm&&c.quick==='on')for(let x of list){let btn=document.createElement('button');btn.textContent=btn.dataset.c=x;keys.append(btn)}log.scrollTop=log.scrollHeight}
+// Identity v1: keep this file codec stable across compatible releases.
+const VERSION='V0.4', MAGIC='NEONCITY-SAVE:1:', utf=new TextEncoder(),clone=x=>JSON.parse(JSON.stringify(x));
+function identity(){return {id:Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('').toUpperCase(),created:Date.now(),version:'V0.4',first:null,imports:0,mark:null}}
+const short=x=>'NC-'+x.identity.id.slice(0,12),statusOf=x=>x.identity.mark?'🚩 GM 存档':'🛡️ 普通存档',stamp=n=>new Date(n).toLocaleString();
+function achievementRewardAllowed(x=s){return !x.identity.mark}
+let vault={backups:[],marks:{}},waiting=null,action=null,revision=null,ready=false,busy=false,codec;
+async function cipher(){return codec??=(async()=>crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',utf.encode('NEON CITY / portable beta / format 1 / Thunder-Liu-bit')),'AES-GCM',false,['encrypt','decrypt']))()}
+async function seal(obj,kind='file'){
+ const iv=crypto.getRandomValues(new Uint8Array(12)),data=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:utf.encode(MAGIC+kind)},await cipher(),utf.encode(JSON.stringify(obj)));
+ let bytes=new Uint8Array(data),text=String.fromCharCode(...iv);for(let i=0;i<bytes.length;i+=8192)text+=String.fromCharCode(...bytes.subarray(i,i+8192));return MAGIC+btoa(text)}
+async function unseal(text,kind='file'){
+ check(text.startsWith(MAGIC),'格式不支持：仅接受 V0.4 起的兼容存档');try{let b64=text.slice(MAGIC.length),raw=atob(b64);check(btoa(raw)===b64);let bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12),additionalData:utf.encode(MAGIC+kind)},await cipher(),bytes.slice(12))))}catch{throw Error('存档解密或完整性校验失败')}}
+function validate(x){const ok=v=>check(v,'存档数据不完整或不合法'),nat=v=>ok(typeof v==='string'&&/^\d+$/.test(v)),dec=v=>ok(typeof v==='string'&&/^-?\d+(?:\.\d+)?$/.test(v)),date=v=>ok(Number.isSafeInteger(v)&&v>=0&&v<=8640000000000000);
+ ok(x&&x.identity&&x.life&&x.stats&&x.cfg&&typeof x.city==='boolean');let m=x.identity,u=x.life,c=x.cfg;ok(/^[A-F0-9]{64}$/.test(m.id)&&typeof m.version==='string'&&Number.isSafeInteger(m.imports)&&m.imports>=0&&(m.first===null||typeof m.first==='string'));date(m.created);
+ ok(m.mark===null||m.mark&&Number.isSafeInteger(m.mark.count)&&m.mark.count>0&&typeof m.mark.op==='string'&&typeof m.mark.version==='string');if(m.mark)date(m.mark.at);
+ dec(x.cash);for(let k in baseStats())(['profit','subsidy','high'].includes(k)?dec:nat)(x.stats[k]);for(let k in defaults())ok(Object.hasOwn(c,k));for(let k of [...switches,'aidEnabled'])ok(['on','off'].includes(c[k]));for(let k in choice)ok(choice[k].includes(c[k]));for(let k of ['minbet','maxbet'])nat(c[k]);for(let k of ['reward','bjreward','threshold','subsidy','interest'])dec(c[k]);ok(typeof c.currency==='string'&&Array.isArray(c.chance)&&c.chance.length===11);for(let v of c.chance){dec(v);ok(cmp(v,0)>=0&&cmp(v,100)<=0)}
+ for(let k of ['xp','tickets','leaves','serial'])nat(u[k]);ok(typeof u.name==='string'&&typeof u.title==='string'&&Array.isArray(u.titles)&&u.titles.every(y=>typeof y==='string')&&Array.isArray(u.notes)&&u.days&&u.boost);for(let n of u.notes){nat(n.id);dec(n.amount);dec(n.rate);date(n.start);ok(cmp(n.amount,0)>0&&cmp(n.rate,0)>=0)}ok(new Set(u.notes.map(n=>n.id)).size===u.notes.length);
+ for(let a of Object.values(u.days))ok(Number.isSafeInteger(a.run)&&a.run>0&&(a.repair===true||Number.isInteger(a.luck)&&a.luck>=0&&a.luck<=100));for(let n of Object.values(u.boost))ok(Number.isInteger(n)&&n>=0&&n<=20);
+ ok(Array.isArray(x.log)&&x.log.length<=100&&x.log.every(a=>Array.isArray(a)&&Number.isInteger(a[0])&&roles[a[0]]&&typeof a[1]==='string'&&typeof a[2]==='string'));
+ if(x.game!==null){const g=x.game;dec(g.bet);ok(cmp(g.bet,0)>0&&[g.p,g.d,g.deck].every(Array.isArray)&&g.p.length>=2&&g.d.length>=2&&g.d.includes(g.up)&&score(g.p)<21);const cards=[...g.p,...g.d,...g.deck],r=Object.values(g.next);ok(cards.length===52&&new Set(cards).size===52&&cards.every(i=>Number.isInteger(i)&&i>=0&&i<52)&&r.every(i=>g.deck.includes(i))&&new Set(r).size===r.length)}return x}
+function inherit(x){let m=x.identity,old=vault.marks[m.id];if(old&&(!m.mark||old.count>=m.mark.count))m.mark=clone(old);return x}
+function backup(reason,x=s){vault.backups.unshift({at:Date.now(),reason,data:clone(x)});vault.backups.length=Math.min(3,vault.backups.length)}
+function describe(x){let m=x.identity,l=rank(x.life.xp);return `💎 ${x.life.name} · ${x.life.title||'暂无称号'} · Lv.${l}\n💵 活期 ${money(x.cash)} · 定期 ${money(x.life.notes.reduce((a,n)=>add(a,n.amount),'0'))}\n🎲 ${add(add(x.stats.win,x.stats.draw),x.stats.loss)} 局 · ${x.game?'有未完牌局':'空闲'}\n🆔 ${short(x)} · ${statusOf(x)}\n📝 首次名称：${m.first??'尚未设置'} · 导入 ${m.imports} 次\n📅 建档 ${stamp(m.created)} · ${m.version} · 当前 ${VERSION}`+(m.mark?`\n🚩 首次 ${stamp(m.mark.at)} · ${m.mark.version} · ${m.mark.op} · 共 ${m.mark.count} 次`:'')}
+function packet(){return {format:1,version:VERSION,exported:Date.now(),data:clone(s)}}
+async function preview(text){const p=await unseal(text.trim());check(p.format===1&&Number.isSafeInteger(p.exported)&&typeof p.version==='string','不兼容的文件');stage(validate(p.data),'导入',p.exported,p.version)}
+function stage(data,kind,at,version=VERSION){let x=inherit(clone(data));waiting={x,kind};say(3,`📂 ${kind}预览 · ${version} · ${stamp(at)}\n${describe(x)}\n⚠️ 将替换当前进度，并先保留本地备份。请发「确认导入」或「取消导入」。`)}
+function applyStage(){check(waiting,'暂无待导入存档');const {x,kind}=waiting;backup(kind+'前');s=inherit(x);if(kind==='导入')s.identity.imports++;waiting=null;prune();say(3,`📂 ${kind}成功 · ${short(s)} · ${statusOf(s)}`);if(s.game)showHand(s.game)}
+async function download(){const p=packet(),file=await seal(p);const a=document.createElement('a'),tag=Array.from(s.life.name.replace(/[<>:"/\\|?*\x00-\x1f]/g,'_')).slice(0,32).join('');a.download=`NEONCITY_${s.identity.mark?'GM_':''}${tag}_Lv${rank()}_${new Date().toISOString().slice(0,10).replaceAll('-','')}_${short(s)}.neoncity`;a.href=URL.createObjectURL(new Blob([file],{type:'text/plain;charset=utf-8'}));document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);say(3,'💾 已发起下载 · '+short(s)+' · '+statusOf(s)+'\n📌 文件含近期聊天和角色资料，请妥善保管。')}
+function protectedOp(raw,before){let [op,arg]=raw.toLowerCase().split(/\s+/);if(['exit','get','currency','position','quick','theme','sidebar','time'].includes(op))return false;
+ if(op==='clear'){if(arg==='all'||['currency','position','quick','theme','sidebar','time'].includes(arg))return false;if(!arg)return Object.keys(defaults()).some(k=>!['currency','position','quick','theme','sidebar','time'].includes(k)&&JSON.stringify(s.cfg[k])!==JSON.stringify(before.cfg[k]))}return true}
+function consoleCommand(raw){logTo(consoleLog,4,raw);let token=raw.toLowerCase();const accepted=!!action&&token==='confirm';if(action){let saved=action;action=null;if(token!=='confirm')return reply('🔹 已取消，未执行任何操作。');raw=saved;token=raw.toLowerCase()}
+ else if(token==='confirm')return reply('⚠️ 没有待确认操作');
+ const prev=s;s=clone(prev);try{let result=admin(raw);if(!gm)return;
+ if(s.identity.id!==prev.identity.id){backup('重置前',prev);return reply('📂 已创建全新身份，旧档已备份。')}
+ if(protectedOp(raw,prev)){
+ if(!prev.identity.mark&&token==='clear all')return reply(result);
+ if(!prev.identity.mark&&!accepted){s=prev;action=raw;return reply('⚠️ 首次执行此操作会永久标记本存档为 GM，未来只能完成成就，不能领取成就奖励。同身份旧备份也会继承。\n🔴 输入 confirm 执行；cancel 或其他输入取消。')}
+ if(!prev.identity.mark)backup('首次 GM 前',prev);const m=s.identity;m.mark??={at:Date.now(),version:VERSION,op:token.split(/\s+/)[0],count:0};m.mark.count++}
+ reply('🛠️ '+result)}catch(e){s=prev;reply('⚠️ '+e.message)}}
+async function execute(text){if(gm)return consoleCommand(text);
+ if(waiting){if(text==='确认导入')return applyStage();if(text==='取消导入'){waiting=null;return say(3,'📂 已取消，当前进度不变。')}return say(3,'📌 请先确认导入或取消导入。')}
+ if(/^gm$/i.test(text)){gm=true;pending=false;action=null;consoleLog=[];return reply('🔓 GM CONSOLE · '+statusOf(s))}
+ say(4,text);switch(text){
+ case '存档':return say(3,'💾 存档信息 / 存档码 / 复制存档码 / 导出存档 / 导入存档 / 存档备份 / 恢复备份 1\n📌 V0.4 公测起使用新格式，旧版不兼容。');
+ case '存档信息':return say(3,describe(s)+'\n🔑 '+s.identity.id);
+ case '存档码':return say(3,'🆔 '+short(s)+'\n🔑 '+s.identity.id);
+ case '复制存档码':try{await navigator.clipboard.writeText(s.identity.id);return say(3,'📋 完整身份码已复制')}catch{return say(3,'📋 请手动复制：'+s.identity.id)}
+ case '导出存档':return download();
+ case '存档备份':return say(3,vault.backups.map((b,i)=>`📦 ${i+1} · ${b.reason} · ${stamp(b.at)} · ${b.data.life.name} · ${short(b.data)} · ${statusOf(inherit(clone(b.data)))}`).join('\n')||'📦 暂无备份');
+ case '确认导入':case '取消导入':return say(3,'📂 暂无待确认的存档。')}
+ if(/^恢复备份\s+[123]$/.test(text)){const b=vault.backups[+text.at(-1)-1];check(b,'备份不存在');return stage(validate(b.data),'恢复',b.at)}
+ city(text);if(['战绩','个人信息','签到'].includes(text)&&s.identity.mark)say(3,'🚩 GM 存档 · 仅记录成就完成状态')}
+async function persist(){let m=s.identity;if(m.mark)vault.marks[m.id]=clone(m.mark);let next=await seal({format:1,current:s,...vault},'local');const write=()=>{check(localStorage.getItem(key)===revision,'其他窗口已更新，请刷新页面');localStorage.setItem(key,next);revision=next};if(navigator.locks)await navigator.locks.request(key,write);else write()}
+async function boot(){try{check(globalThis.crypto?.subtle,'当前环境不支持加密，请使用现代浏览器或 HTTPS');revision=localStorage.getItem(key);if(revision){const v=await unseal(revision,'local');check(v.format===1&&Array.isArray(v.backups)&&v.marks,'本地存档格式错误');vault={backups:v.backups,marks:v.marks};s=inherit(validate(v.current));prune();if(s.game){say(3,'📂 已恢复未完成的牌局');showHand(s.game)}}else{welcome();say(3,'🆔 '+short(s)+' · V0.4 全新档案。输入「存档」了解迁移功能。');await persist()}ready=true;$('save').textContent='本机加密存档'}catch(e){$('warning').textContent='⚠️ '+e.message+' · 已停止写入，未覆盖本地数据。'}render()}
+async function send(raw,file){let text=raw.trim();if(!ready||busy||!text)return;
+ if(!gm&&!waiting&&text==='导入存档'&&!file){$('picker').value='';$('picker').click();return}
+ busy=true;$('cmd').value='';$('warning').textContent='';const old=clone({s,vault,gm,consoleLog,pending,waiting,action});try{
+ if(file){check(!gm&&!waiting&&/\.neoncity$/i.test(file.name),'请选择 .neoncity 文件');await preview(await file.text())}else await execute(text);await persist();$('save').textContent='本机加密存档'
+ }catch(e){({s,vault,gm,consoleLog,pending,waiting,action}=old);$('warning').textContent='⚠️ '+e.message+' · 本次操作未保存'}finally{busy=false;render()}}
+$('picker').onchange=e=>{let f=e.target.files[0];if(f)send('导入存档',f)};document.addEventListener('click',e=>{if(!gm&&e.target.dataset.c)send(e.target.dataset.c)});document.querySelector('form').onsubmit=e=>{e.preventDefault();send($('cmd').value)};
+window.addEventListener('storage',e=>{if((e.key===key||e.key===null)&&e.newValue!==revision){ready=false;$('warning').textContent='⚠️ 其他窗口已更新存档，请刷新后继续。'}});boot();let daySeen=today();setInterval(()=>{if(ready&&!busy&&today()!==daySeen){daySeen=today();prune();profile()}},15000);
+
+</script></html>
