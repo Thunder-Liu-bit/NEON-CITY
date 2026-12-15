@@ -1,0 +1,17 @@
+const fs=require('fs'),read=f=>fs.readFileSync(f,'utf8');let html=read('NEON-CITY-v0.4.html');
+function patch(a,b){if(!html.includes(a))throw Error('Missing '+a);html=html.replace(a,()=>b)}
+html=html.slice(0,html.indexOf('/*\n# NEON'))+'/*\n'+read('NEON-CITY-COMMANDS.md')+'\n*/\n'+html.slice(html.indexOf('// V0.2: exact'));
+patch('Identity V0.4','Working Days V0.5');patch('VOL. 04','VOL. 05');patch("VERSION='V0.4'","VERSION='V0.5'");patch("version:'V0.4'","version:'V0.5'");patch('V0.4 全新档案','V0.5 全新档案');patch("key='neoncity.identity.1'","key='neoncity.v5'");patch("interest:'20'","...jobDefaults(),interest:'1'");patch('cash:\'100\',identity:',"cash:'100',work:newWork(),identity:");patch('let s=fresh(),gm','let s,gm');patch('function validate(x){',read('work.js')+'\ns=fresh();\nfunction validate(x){upgradeSave(x);');patch('stage(validate(b.data)', 'stage(validate(clone(b.data))');patch('waiting=null;prune();','waiting=null;prune();advanceWork();');
+patch('if(revision){const v=await unseal(revision,',"const stored=revision??localStorage.getItem('neoncity.identity.1');if(stored){const v=await unseal(stored,");patch('s=inherit(validate(v.current));prune();',"s=inherit(validate(v.current));prune();advanceWork();if(!revision){say(3,'📂 已复制 V0.4 进度，旧版保留。');await persist()}");
+patch('if(gm)return consoleCommand(text);',`advanceWork();if(decision)return decide(text);if(gm)return consoleCommand(text);`);
+patch("case '存档':return say(3,'💾", "case '重新开始':case '重置存档':case '重置该存档':return resetPrompt();\n case '存档':return say(3,'💾 重置存档 / ");
+patch("if(!gm&&!waiting&&text===", "if(!gm&&!waiting&&!decision&&text===");patch('pending,waiting,action});try','pending,waiting,action,decision});try');patch('pending,waiting,action}=old','pending,waiting,action,decision}=old');
+patch('city(text);if([',`try{city(text)}catch(e){say(3,'⚠️ '+e.message+'\\n'+hint);return}if([`);
+patch("check(['加倍','要牌','停牌'].includes(t),'未识别指令，请输入「帮助」');",`if(!['加倍','要牌','停牌'].includes(t))return confused();`);
+patch('switch(k){',`if(['打工','上班','职业','工作','找工作','职业技能','升级职业技能','辞职','考勤','领取工资'].includes(k))return office(a,d);\n switch(k){`);
+patch('💾 存档 / 存档信息','💼 找工作 / 打工 / 上班 / 工作 / 考勤 / 领取工资 / 辞职\\n🧰 职业技能 / 升级职业技能 1 / 升级职业技能 全部\\n💾 重置存档 / 存档 / 存档信息');patch('输入「签到」领取今日奖励','输入「打工」赚报酬，「签到」领取奖励');
+patch("if(k==='clear'&&a==='all')",`if(['job','skill','attendance','workreset'].includes(k)||Object.hasOwn(jobDefaults(),k))return workGM(k,a,n);\nif(['get','clear'].includes(k)&&['job','skill'].includes(a)){check(n===2);if(k==='clear')return workGM(a,'0',2);return a+' = '+(a==='job'?s.work.id:s.work.skill)}\nif(k==='clear'&&a==='all')`);
+patch("['签到','21点 20','存档'","['打工','工作','签到','21点 20','存档'");patch("if(waiting)list=",`if(decision)list=['确认'+decision,'取消'+decision];else if(waiting)list=`);patch("else if(s.log.at(-2)?.[1]==='存档')",`else if(['工作','职业','职业技能','考勤','找工作','上班','打工'].includes(s.log.at(-2)?.[1]))list=['打工',s.work.id?'考勤':'找工作','领取工资','职业技能','升级职业技能','帮助'];else if(s.log.at(-2)?.[1]==='存档')`);
+patch('<hr><h3>🏆',`<hr><h3>💼　城市工作</h3><div>职业<b id="jobname"></b></div><div>今日零工<b id="gigcount"></b></div><button data-c="工作">📋　工作档案</button><hr><h3>🏆`);patch('function render(){profile();',`function render(){$('jobname').textContent=jobs[s.work.id-1]?.[0]||'无业';$('gigcount').textContent=s.work.used.length+' / '+s.cfg.giglimit;profile();`);
+patch("daySeen=today();prune();profile()","daySeen=today();prune();advanceWork();render()");
+new Function(html.split('<script>')[1].split('</script>')[0]);fs.writeFileSync('NEON-CITY-v0.5.html',html);
